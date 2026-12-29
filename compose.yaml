@@ -1,6 +1,6 @@
 services:
   portfolio:
-    image: ghcr.io/chairilrafi11/portofolio-react:latest
+    image: ghcr.io/chairilrafi/portofolio-react:latest
     container_name: portfolio
     restart: unless-stopped
     ports:

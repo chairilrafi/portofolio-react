@@ -53,7 +53,7 @@ The app is served by a lightweight Bun server on port `3100` with SPA fallback.
 ```yaml
 services:
   portfolio:
-    image: ghcr.io/chairilrafi11/portofolio-react:latest
+    image: ghcr.io/chairilrafi/portofolio-react:latest
     ports:
       - "127.0.0.1:3100:3100"
     environment:

@@ -2,8 +2,8 @@ import type { Project } from "./projects"
 
 export const CONTACT = {
   email: "chairilraffi@gmail.com",
-  github: "https://github.com/chairilrafi11",
-  githubLabel: "github.com/chairilrafi11",
+  github: "https://github.com/chairilrafi",
+  githubLabel: "github.com/chairilrafi",
   linkedin: "https://linkedin.com/in/chairil-rafi-705510180",
   linkedinLabel: "linkedin.com/in/chairil-rafi-705510180",
   whatsapp: "628985722049",
