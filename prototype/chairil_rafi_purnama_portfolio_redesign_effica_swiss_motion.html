@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chairil Rafi Purnama — Senior Full Stack Engineer &amp; Solution Architect</title>
+  <meta name="description" content="End-to-end engineering across web, mobile, and distributed backends. Turning complex business workflows into fast, reliable production systems." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Devicon CSS CDN for crisp icon-only tech stack -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvas: '#EDEDED',
+            surface: '#FFFFFF',
+            darkCanvas: '#111111',
+            darkDeep: '#0A0A0B',
+            ink: '#111111',
+            inkMuted: '#6E6E73',
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & SWISS ARCHITECTURAL GRID SYSTEM
+       ============================================================ */
+    :root {
+      --canvas: #EDEDED;
+      --dark-canvas: #111111;
+      --dark-deep: #0A0A0B;
+      --hairline-light: rgba(17, 17, 17, 0.08);
+      --hairline-dark: rgba(255, 255, 255, 0.08);
+      --rainbow: linear-gradient(90deg, #C084FC 0%, #3B82F6 26%, #22D3EE 52%, #34D399 76%, #FB7185 100%);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      background-color: var(--canvas);
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 4-Column Continuous Architectural Vertical Gridlines */
+    .grid-lines-light {
+      background-image: linear-gradient(to right, var(--hairline-light) 1px, transparent 1px);
+      background-size: 25% 100%;
+    }
+    .grid-lines-dark {
+      background-image: linear-gradient(to right, var(--hairline-dark) 1px, transparent 1px);
+      background-size: 25% 100%;
+    }
+    @media (max-width: 1023px) {
+      .grid-lines-light, .grid-lines-dark { background-size: 50% 100%; }
+    }
+    @media (max-width: 639px) {
+      .grid-lines-light, .grid-lines-dark { background-size: 100% 100%; }
+    }
+
+    .crosshair {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .rainbow-line {
+      background: var(--rainbow);
+    }
+
+    /* Smart Auto-Hide Topbar */
+    #topNav {
+      transition: transform 0.38s var(--ease-smooth), background-color 0.25s ease;
+      will-change: transform;
+    }
+    #topNav.is-hidden {
+      transform: translateY(-100%);
+    }
+
+    /* ============================================================
+       SAFE SCROLL-TRIGGERED REVEALS (NEVER STUCK INVISIBLE)
+       ============================================================ */
+    html.anim-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px) scale(0.975);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.66s var(--ease-smooth);
+      transition-delay: var(--delay, 0ms);
+      will-change: transform, opacity;
+    }
+    html.anim-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter { animation: heroFadeUp 0.72s var(--ease-smooth) both; }
+    .hero-enter-d1 { animation-delay: 80ms; }
+    .hero-enter-d2 { animation-delay: 160ms; }
+    .hero-enter-d3 { animation-delay: 240ms; }
+
+    /* ============================================================
+       PLAYFUL SPRING BUTTONS, CARDS & MICRO-INTERACTIONS
+       ============================================================ */
+    .btn-spring {
+      transition: transform 0.36s var(--ease-spring), background-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .btn-spring:hover { transform: scale(1.03); }
+    .btn-spring:active { transform: scale(0.96); }
+
+    .editorial-card {
+      transition: transform 0.42s var(--ease-spring), box-shadow 0.35s var(--ease-smooth);
+      will-change: transform;
+    }
+    .editorial-card:hover { transform: translateY(-5px) scale(1.012); }
+    .editorial-card .zoom-target {
+      transition: transform 0.62s var(--ease-smooth);
+      will-change: transform;
+    }
+    .editorial-card:hover .zoom-target { transform: scale(1.055); }
+
+    /* Chromatic Prism Edge Refraction */
+    @keyframes prismDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.72; }
+      50% { transform: translate3d(8px, -6px, 0) scale(1.04); opacity: 0.9; }
+    }
+    .prism-layer {
+      animation: prismDrift 7s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Kinetic Editorial Hero — Interactive Prism Spotlight & Hover Shimmer */
+    #hero {
+      --hx: 68%;
+      --hy: 38%;
+    }
+    .hero-prism-spotlight {
+      background: radial-gradient(
+        680px circle at var(--hx) var(--hy),
+        rgba(34, 211, 238, 0.22),
+        rgba(59, 130, 246, 0.14) 24%,
+        rgba(192, 132, 252, 0.15) 46%,
+        rgba(251, 146, 60, 0.12) 66%,
+        transparent 78%
+      );
+      filter: blur(42px);
+      will-change: background;
+    }
+    .hero-kinetic-word {
+      display: inline-block;
+      transition: transform 0.42s var(--ease-spring), color 0.25s ease, filter 0.3s ease;
+      will-change: transform;
+      cursor: default;
+    }
+    .hero-kinetic-word:hover {
+      transform: translateY(-4px);
+      color: transparent;
+      background-image: linear-gradient(120deg, #111111 0%, #2563EB 32%, #9333EA 64%, #EA580C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 12px 28px rgba(147, 51, 234, 0.18));
+    }
+    @keyframes scrollCueFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+    .scroll-cue-arrow {
+      display: inline-block;
+      animation: scrollCueFloat 2s ease-in-out infinite;
+    }
+
+    /* Scroll-Driven Word-by-Word Illumination */
+    .illum-word {
+      display: inline-block;
+      transition: color 0.2s ease;
+      will-change: color;
+    }
+
+    /* ============================================================
+       SOLUTION ARCHITECTURE — 1-SCREEN HORIZONTAL ICON FLOW
+       ============================================================ */
+    #archStage {
+      --arch-x: 52%;
+      --arch-y: 46%;
+      background-color: #0C0C0E;
+    }
+    .arch-pointer-aura {
+      background: radial-gradient(
+        480px circle at var(--arch-x) var(--arch-y),
+        rgba(56, 189, 248, 0.14),
+        rgba(168, 85, 247, 0.1) 42%,
+        transparent 74%
+      );
+      will-change: background;
+    }
+    @keyframes auraFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(26px, -20px, 0) scale(1.08); }
+    }
+    @keyframes auraFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-24px, 22px, 0) scale(1.1); }
+    }
+    .arch-orb-1 {
+      animation: auraFloatA 14s ease-in-out infinite;
+      will-change: transform;
+    }
+    .arch-orb-2 {
+      animation: auraFloatB 17s ease-in-out infinite;
+      will-change: transform;
+    }
+    .arch-dot-field {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, rgba(0,0,0,0.85) 20%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 72% at 50% 50%, rgba(0,0,0,0.85) 20%, transparent 100%);
+    }
+
+    @keyframes chaosIconWobble {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+      50% { transform: translate3d(0, -5px, 0) rotate(calc(var(--r, 0deg) * -0.7)); }
+    }
+    .chaos-icon-card {
+      animation: chaosIconWobble var(--d, 4s) ease-in-out infinite;
+      transition: transform 0.36s var(--ease-spring), border-color 0.25s ease;
+      will-change: transform;
+    }
+    .chaos-icon-card:hover {
+      transform: translateY(-4px) scale(1.08) rotate(0deg);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    @keyframes flowPulseX {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(260%); opacity: 0; }
+    }
+    .flow-stream-pulse {
+      animation: flowPulseX 2.6s var(--ease-smooth) infinite;
+      will-change: transform, opacity;
+    }
+    .flow-stream-pulse.delay-1 {
+      animation-delay: 0.9s;
+    }
+    .flow-stream-pulse.delay-2 {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes hubBreath {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.12); }
+      50% { transform: translateY(-4px); box-shadow: 0 18px 42px -12px rgba(168, 85, 247, 0.28); }
+    }
+    .flow-hub-card {
+      animation: hubBreath 5s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
+    /* Monochrome Company Logo Marquee (Off-Color -> Reveal on Hover) */
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .company-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 42s linear infinite;
+      will-change: transform;
+    }
+    .company-marquee-wrap:hover .company-marquee-track {
+      animation-play-state: paused;
+    }
+    .company-logo-item {
+      opacity: 0.42;
+      filter: grayscale(100%);
+      transition: transform 0.36s var(--ease-spring), opacity 0.25s ease, filter 0.28s ease;
+      will-change: transform, opacity, filter;
+      cursor: default;
+    }
+    .company-logo-item:hover {
+      opacity: 1;
+      filter: grayscale(0%);
+      transform: scale(1.06);
+    }
+
+    /* Full-Screen Mobile Swiss Menu Overlay */
+    .menu-overlay {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: clip-path 0.5s var(--ease-smooth), opacity 0.3s ease;
+      will-change: clip-path, opacity;
+    }
+    .menu-overlay.is-open {
+      clip-path: inset(0 0 0% 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Accordion Smooth Expand — ALLOW OVERFLOW VISIBLE WHEN OPEN SO TOOLTIPS NEVER CLIP */
+    .acc-item {
+      position: relative;
+      z-index: 1;
+    }
+    .acc-item.is-open {
+      z-index: 20;
+    }
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.4s var(--ease-smooth), opacity 0.28s ease;
+    }
+    .acc-item.is-open .acc-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .acc-inner {
+      overflow: hidden;
+    }
+    .acc-item.is-open .acc-inner {
+      overflow: visible;
+    }
+    .acc-plus { transition: transform 0.38s var(--ease-spring); }
+    .acc-item.is-open .acc-plus { transform: rotate(45deg); }
+
+    /* Sliding Active Pill Indicator */
+    .pill-slider {
+      transition: transform 0.42s var(--ease-spring), width 0.42s var(--ease-spring);
+      will-change: transform, width;
+    }
+
+    /* Modals */
+    .modal-wrap {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .modal-wrap.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      transform: translateY(18px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.42s var(--ease-spring), opacity 0.26s ease;
+    }
+    .modal-wrap.is-open .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Labs Row Rainbow Reveal */
+    .lab-row {
+      position: relative;
+      transition: background-color 0.25s ease;
+    }
+    .lab-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--rainbow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-smooth);
+    }
+    .lab-row:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ============================================================
+       ICON-ONLY TECH ARSENAL TILES, MINI BADGES & HIGH Z-INDEX TOOLTIPS
+       ============================================================ */
+    .icon-tile {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s var(--ease-spring), border-color 0.26s ease, background-color 0.26s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .icon-tile:hover {
+      transform: translateY(-6px) scale(1.12);
+      z-index: 60;
+      border-color: rgba(17, 17, 17, 0.28);
+      background-color: #FFFFFF;
+      box-shadow: 0 16px 32px -10px rgba(17, 17, 17, 0.16), 0 0 0 1px rgba(192, 132, 252, 0.45);
+    }
+    .icon-tile:active { transform: translateY(-2px) scale(0.96); }
+    .icon-tile .stack-glyph {
+      filter: grayscale(100%);
+      opacity: 0.78;
+      transition: filter 0.28s var(--ease-smooth), opacity 0.24s ease, transform 0.36s var(--ease-spring);
+    }
+    .icon-tile:hover .stack-glyph,
+    .icon-tile.is-selected .stack-glyph {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    .icon-tile.is-selected {
+      border-color: #111111;
+      background-color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(17, 17, 17, 0.18), 0 0 0 2px rgba(34, 211, 238, 0.45);
+    }
+
+    .icon-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 0.3s var(--ease-spring), opacity 0.18s ease;
+      z-index: 90;
+    }
+    .icon-tile:hover .icon-tooltip,
+    .mini-icon-badge:hover .icon-tooltip,
+    .antigravity-orb:hover .icon-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .mini-icon-badge {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.34s var(--ease-spring), border-color 0.24s ease;
+      will-change: transform;
+    }
+    .mini-icon-badge:hover {
+      transform: translateY(-3px) scale(1.16);
+      z-index: 85;
+    }
+    .mini-icon-badge .stack-glyph {
+      filter: grayscale(100%);
+      opacity: 0.78;
+      transition: filter 0.24s ease, opacity 0.24s ease;
+    }
+    .mini-icon-badge:hover .stack-glyph {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       ANTIGRAVITY × PRISMA.IO GIANT WATERMARK FOOTER
+       ============================================================ */
+    #antigravityFooter {
+      --mx: 50%;
+      --my: 55%;
+    }
+    .prisma-spotlight-bg {
+      background: radial-gradient(
+        560px circle at var(--mx) var(--my),
+        rgba(192, 132, 252, 0.26),
+        rgba(34, 211, 238, 0.17) 32%,
+        rgba(52, 211, 153, 0.11) 54%,
+        rgba(251, 113, 133, 0.09) 70%,
+        transparent 80%
+      );
+    }
+    .watermark-letter {
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      color: #151519;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.15);
+      transition: transform 0.45s var(--ease-spring), color 0.25s ease, -webkit-text-stroke 0.25s ease, filter 0.3s ease;
+      will-change: transform;
+    }
+    .watermark-letter.is-lit {
+      color: transparent;
+      background-image: linear-gradient(135deg, #FFFFFF 0%, #22D3EE 35%, #C084FC 68%, #FB7185 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+      filter: drop-shadow(0 0 28px rgba(192, 132, 252, 0.45));
+    }
+    .antigravity-orb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      user-select: none;
+      cursor: grab;
+      will-change: transform;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .antigravity-orb:active { cursor: grabbing; }
+
+    /* Toast & Micro Spark Particles */
+    .toast-pill {
+      transform: translate(-50%, 24px) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s var(--ease-spring), opacity 0.26s ease;
+    }
+    .toast-pill.is-visible {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .spark-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 95;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      html.anim-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#111111] selection:text-white">
+
+  <!-- ============================================================
+       1. SMART AUTO-HIDE SWISS TOPBAR
+       ============================================================ -->
+  <header id="topNav" class="fixed top-0 left-0 right-0 z-40 bg-[#EDEDED]/85 backdrop-blur-md border-b border-black/[0.08]">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" data-nav-jump="hero" class="inline-flex items-center gap-2 font-display text-lg font-bold tracking-[-0.04em] text-[#111111]">
+        <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+          <span class="w-1.5 h-3.5 rounded-l-full bg-[#111111]"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#111111]"></span>
+        </span>
+        <span>Chairil<sup class="text-[10px] font-mono ml-0.5">®</sup></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-wider text-neutral-600" aria-label="Primary Navigation">
+        <a href="#about" data-nav-jump="about" class="hover:text-[#111111] transition-colors">About</a>
+        <a href="#architecture" data-nav-jump="architecture" class="hover:text-[#111111] transition-colors">Architecture</a>
+        <a href="#work" data-nav-jump="work" class="hover:text-[#111111] transition-colors">Work</a>
+        <a href="#labs" data-nav-jump="labs" class="hover:text-[#111111] transition-colors">Labs</a>
+        <a href="#experience" data-nav-jump="experience" class="hover:text-[#111111] transition-colors">Experience</a>
+        <a href="#stack" data-nav-jump="stack" class="hover:text-[#111111] transition-colors">Stack</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-open-email class="btn-spring px-4 py-2 rounded-full bg-[#111111] text-white font-mono text-[11px] uppercase tracking-wider font-semibold">
+          Email Me
+        </button>
+        <button id="menuToggleBtn" type="button" aria-label="Open Menu" class="btn-spring md:hidden px-3.5 py-2 rounded-full bg-white border border-black/[0.12] font-mono text-[11px] uppercase tracking-wider font-semibold text-[#111111]">
+          + Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Mobile Swiss Menu Overlay -->
+  <div id="menuOverlay" class="menu-overlay fixed inset-0 z-50 bg-[#111111] text-white grid-lines-dark flex flex-col justify-between p-6 sm:p-10">
+    <div class="flex items-center justify-between border-b border-white/[0.1] pb-5">
+      <span class="font-display text-lg font-bold tracking-[-0.04em]">Chairil<sup class="text-[10px] font-mono ml-0.5">®</sup></span>
+      <button id="menuCloseBtn" type="button" class="btn-spring px-4 py-2 rounded-full bg-white/10 font-mono text-xs uppercase tracking-wider text-white">
+        Close ✕
+      </button>
+    </div>
+    <nav class="flex flex-col gap-3 my-auto py-8" aria-label="Mobile Navigation">
+      <a href="#about" data-nav-jump="about" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">About</a>
+      <a href="#architecture" data-nav-jump="architecture" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">Architecture</a>
+      <a href="#work" data-nav-jump="work" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">Selected Work</a>
+      <a href="#labs" data-nav-jump="labs" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">Labs &amp; OSS</a>
+      <a href="#experience" data-nav-jump="experience" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">Experience</a>
+      <a href="#stack" data-nav-jump="stack" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-[-0.04em] text-white/80 hover:text-white transition-colors">Tech Arsenal</a>
+    </nav>
+    <div class="flex items-center justify-between border-t border-white/[0.1] pt-5 font-mono text-xs uppercase tracking-wider">
+      <button type="button" data-open-email class="btn-spring px-5 py-2.5 rounded-full bg-white text-[#111111] font-semibold">Email Me</button>
+      <span class="text-white/45">chairil.net</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       2. HERO — KINETIC ARCHITECTURAL TYPOGRAPHY + PRISM SPOTLIGHT
+       ============================================================ -->
+  <section id="hero" class="relative w-full min-h-[100svh] bg-[#EDEDED] grid-lines-light overflow-hidden flex flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10">
+    <!-- Mouse-Tracking Iridescent Chromatic Prism Glow -->
+    <div class="hero-prism-spotlight pointer-events-none absolute inset-0 z-0"></div>
+
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-between">
+      <div class="flex items-center justify-between text-inkMuted/60 pt-2">
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+      </div>
+
+      <!-- Centerpiece Full-Bleed Kinetic Typography -->
+      <div class="my-auto py-12 sm:py-16">
+        <h1 class="font-display font-bold uppercase tracking-[-0.055em] leading-[0.88] text-[#111111] hero-enter" style="font-size: clamp(3rem, 9.6vw, 8.75rem);">
+          <span class="block">
+            <span class="hero-kinetic-word">SYSTEMS</span>
+            <span class="hero-kinetic-word">BUILT</span>
+          </span>
+          <span class="block mt-1 sm:mt-2 lg:pl-[12.5%]">
+            <span class="hero-kinetic-word">FOR</span>
+            <span class="hero-kinetic-word">REAL</span>
+            <span class="hero-kinetic-word">TRAFFIC.</span>
+          </span>
+        </h1>
+
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-4 gap-6 hero-enter hero-enter-d1">
+          <div class="lg:col-start-3 lg:col-span-2">
+            <p class="text-base sm:text-xl text-neutral-600 leading-relaxed max-w-xl">
+              End-to-end engineering across web, mobile, and distributed backends. Turning complex workflows into
+              <span class="text-[#111111] font-semibold">fast, reliable production products.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Bottom Hairline Row -->
+      <div class="pt-6 border-t border-black/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-inkMuted hero-enter hero-enter-d2">
+        <span>CHAIRIL RAFI PURNAMA — SENIOR FULL STACK ENGINEER</span>
+        <button type="button" data-nav-jump="about" class="inline-flex items-center gap-2 text-[#111111] hover:opacity-70 transition-opacity self-start sm:self-auto">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-cue-arrow">↓</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. MERGED ABOUT & PHILOSOPHY (DARK #111111 + WORD ILLUMINATION)
+       ============================================================ -->
+  <section id="about" class="relative w-full bg-[#111111] text-white grid-lines-dark border-t border-white/[0.08] py-20 sm:py-28 lg:py-36">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between mb-12 text-white/30">
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-0 items-start">
+        <!-- Left Column (Col 1): Monochrome Editorial Portrait + Live Replace -->
+        <div class="lg:col-span-1 lg:pr-8" data-reveal>
+          <div class="group relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.12] bg-[#18181B]">
+            <img id="aboutPortraitImg" alt="Chairil Rafi Purnama" class="hidden w-full h-full object-cover grayscale contrast-110" />
+            <!-- Default Crisp Editorial Monochrome Portrait Artwork -->
+            <div id="aboutPortraitFallback" class="relative w-full h-full flex items-center justify-center bg-gradient-to-b from-[#232328] via-[#17171B] to-[#0E0E11] overflow-hidden">
+              <div class="prism-layer pointer-events-none absolute -right-10 top-6 w-40 h-56 rounded-full blur-2xl" style="background: linear-gradient(180deg, rgba(34,211,238,0.38), rgba(192,132,252,0.42), rgba(251,146,60,0.34));"></div>
+              <svg class="relative z-10 w-full h-full opacity-90" viewBox="0 0 320 400" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="silGrad" x1="160" y1="70" x2="160" y2="400" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3F3F46"/>
+                    <stop offset="100%" stop-color="#111114"/>
+                  </linearGradient>
+                </defs>
+                <!-- Subtle vertical forest/architectural silhouettes -->
+                <line x1="48" y1="0" x2="48" y2="400" stroke="white" stroke-opacity="0.06" stroke-width="10"/>
+                <line x1="94" y1="0" x2="94" y2="400" stroke="white" stroke-opacity="0.04" stroke-width="6"/>
+                <line x1="234" y1="0" x2="234" y2="400" stroke="white" stroke-opacity="0.05" stroke-width="12"/>
+                <line x1="278" y1="0" x2="278" y2="400" stroke="white" stroke-opacity="0.08" stroke-width="16"/>
+                <!-- Minimalist Editorial Silhouette -->
+                <circle cx="160" cy="148" r="46" fill="url(#silGrad)" stroke="white" stroke-opacity="0.14"/>
+                <path d="M74 400C74 304 106 238 160 238C214 238 246 304 246 400H74Z" fill="url(#silGrad)" stroke="white" stroke-opacity="0.14"/>
+                <text x="160" y="366" text-anchor="middle" fill="white" fill-opacity="0.35" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CR · PORTRAIT</text>
+              </svg>
+            </div>
+
+            <!-- Discreet Hover Upload Button -->
+            <label for="aboutPhotoUpload" class="btn-spring absolute bottom-3 right-3 z-20 cursor-pointer opacity-90 lg:opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-full bg-black/80 text-white backdrop-blur-md border border-white/20 font-mono text-[9px] uppercase tracking-wider shadow-lg transition-opacity duration-200">
+              <span>Replace Photo</span>
+              <input id="aboutPhotoUpload" type="file" accept="image/*" class="sr-only" />
+            </label>
+          </div>
+
+          <div class="mt-4 flex items-baseline justify-between gap-2">
+            <div>
+              <div class="font-display text-sm font-bold tracking-tight text-white">Chairil Rafi Purnama</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-white/45 mt-0.5">Senior Full Stack Engineer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Columns (Cols 2–4): Scroll-Driven Word-by-Word Illumination -->
+        <div class="lg:col-span-3 lg:pl-12">
+          <p id="aboutIllumText" class="font-display text-3xl sm:text-5xl lg:text-[3.6rem] font-bold uppercase tracking-[-0.04em] leading-[1.03]" data-illum-text="I DON'T BUILD SOFTWARE TO CHASE HYPE. I ARCHITECT END-TO-END PRODUCTION SYSTEMS ACROSS WEB, MOBILE, AND DISTRIBUTED BACKENDS — BUILT TO SURVIVE REAL TRAFFIC, MESSY NETWORKS, AND GROWING TEAMS.">
+            I DON'T BUILD SOFTWARE TO CHASE HYPE. I ARCHITECT END-TO-END PRODUCTION SYSTEMS ACROSS WEB, MOBILE, AND DISTRIBUTED BACKENDS — BUILT TO SURVIVE REAL TRAFFIC, MESSY NETWORKS, AND GROWING TEAMS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. SOLUTION ARCHITECTURE — 1-SCREEN ICON FLOW TRANSFORMATION
+       ============================================================ -->
+  <section id="architecture" class="relative w-full bg-[#EDEDED] grid-lines-light border-t border-black/[0.08] py-20 sm:py-28 lg:py-32">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[0.98] text-[#111111] max-w-2xl" data-reveal>
+          From messy operations to calm systems.
+        </h2>
+        <p class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-sm" data-reveal style="--delay: 70ms;">
+          Turning scattered chats, spreadsheets, and manual handoffs into one connected product.
+        </p>
+      </div>
+
+      <!-- Single-Screen Obsidian Flow Stage (Left: Scattered Icons → Center: Unified Hub → Right: Result) -->
+      <div id="archStage" class="relative w-full rounded-[28px] border border-black/10 overflow-hidden shadow-2xl p-6 sm:p-10 lg:p-12 select-none" data-reveal style="--delay: 120ms;">
+        <div class="arch-orb-1 pointer-events-none absolute w-[300px] h-[300px] rounded-full blur-[80px] opacity-25" style="left: 10%; top: 10%; background: radial-gradient(circle, #A855F7 0%, transparent 72%);"></div>
+        <div class="arch-orb-2 pointer-events-none absolute w-[320px] h-[320px] rounded-full blur-[80px] opacity-25" style="right: 8%; bottom: 10%; background: radial-gradient(circle, #38BDF8 0%, transparent 72%);"></div>
+        <div class="arch-pointer-aura pointer-events-none absolute inset-0 z-0"></div>
+        <div class="arch-dot-field pointer-events-none absolute inset-0 z-0 opacity-75"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-11 gap-8 lg:gap-4 items-center">
+          <!-- LEFT: Scattered Manual Work Icons -->
+          <div class="lg:col-span-3 flex flex-col items-center lg:items-start">
+            <div class="grid grid-cols-2 gap-3 w-full max-w-[240px]">
+              <div class="chaos-icon-card aspect-square rounded-2xl border border-rose-400/25 bg-rose-500/[0.08] backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-rose-200" style="--r: -5deg; --d: 3.6s;">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-white/60">Chats</span>
+              </div>
+              <div class="chaos-icon-card aspect-square rounded-2xl border border-amber-400/25 bg-amber-500/[0.08] backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-amber-200" style="--r: 5deg; --d: 4.2s;">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-white/60">Sheets</span>
+              </div>
+              <div class="chaos-icon-card aspect-square rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-white/80" style="--r: 4deg; --d: 4.6s;">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-white/60">Invoices</span>
+              </div>
+              <div class="chaos-icon-card aspect-square rounded-2xl border border-purple-400/25 bg-purple-500/[0.08] backdrop-blur-sm flex flex-col items-center justify-center gap-2 text-purple-200" style="--r: -4deg; --d: 3.9s;">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-white/60">Duplicates</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOW CONNECTOR 1 -->
+          <div class="lg:col-span-1 flex items-center justify-center">
+            <div class="relative w-[2px] h-10 lg:w-full lg:h-[2px] bg-white/[0.12] overflow-hidden rounded-full">
+              <div class="flow-stream-pulse absolute inset-y-0 left-0 w-1/2 rainbow-line hidden lg:block"></div>
+            </div>
+          </div>
+
+          <!-- CENTER: Unified Product Hub -->
+          <div class="lg:col-span-3 flex flex-col items-center">
+            <div class="flow-hub-card w-full max-w-[260px] rounded-3xl border border-white/[0.18] bg-white/[0.06] backdrop-blur-md p-6 text-center space-y-5">
+              <div class="flex items-center justify-center gap-2.5 text-white">
+                <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 inline-flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </span>
+                <span class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 inline-flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </span>
+                <span class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-300/30 text-cyan-300 inline-flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+                </span>
+              </div>
+
+              <div>
+                <div class="font-display text-xl font-bold text-white tracking-tight">One Unified Hub</div>
+                <p class="mt-1.5 text-xs text-white/60 leading-relaxed">Web, mobile &amp; automated backend synced in real time.</p>
+              </div>
+
+              <div class="h-1 w-full rounded-full bg-white/[0.1] overflow-hidden">
+                <div class="flow-stream-pulse delay-1 h-full w-1/2 rainbow-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOW CONNECTOR 2 -->
+          <div class="lg:col-span-1 flex items-center justify-center">
+            <div class="relative w-[2px] h-10 lg:w-full lg:h-[2px] bg-white/[0.12] overflow-hidden rounded-full">
+              <div class="flow-stream-pulse delay-2 absolute inset-y-0 left-0 w-1/2 rainbow-line hidden lg:block"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Clear Business Result Icons -->
+          <div class="lg:col-span-3 flex flex-col gap-3 items-center lg:items-end">
+            <div class="w-full max-w-[240px] rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.08] backdrop-blur-sm p-4 flex items-center gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-xl bg-emerald-400/15 text-emerald-300 inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </span>
+              <div>
+                <div class="font-display text-2xl font-bold text-white leading-none">-65%</div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-white/60 mt-1">Manual work</div>
+              </div>
+            </div>
+
+            <div class="w-full max-w-[240px] rounded-2xl border border-cyan-400/25 bg-cyan-500/[0.08] backdrop-blur-sm p-4 flex items-center gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-xl bg-cyan-400/15 text-cyan-300 inline-flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <div>
+                <div class="font-display text-lg font-bold text-white leading-none">Real-Time</div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-white/60 mt-1">Live visibility</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. SELECTED WORK — FLAGSHIP PLATFORMS (6 SYSTEMS)
+       ============================================================ -->
+  <section id="work" class="relative w-full bg-[#EDEDED] grid-lines-light border-t border-black/[0.08] py-20 sm:py-28">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-[-0.045em] leading-[0.92] text-[#111111]" data-reveal>
+          SELECTED WORK.
+        </h2>
+        <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-inkMuted" data-reveal style="--delay: 80ms;">
+          HOVER CARD TO UPLOAD SCREENSHOT · CLICK FOR CASE STUDY
+        </div>
+      </div>
+
+      <div id="selectedWorkGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 items-start"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. LABS & OPEN SOURCE (10 DUMMY REPOS — CLEAN & BUG-FREE FILTER)
+       ============================================================ -->
+  <section id="labs" class="relative w-full bg-[#EDEDED] grid-lines-light border-t border-black/[0.08] py-20 sm:py-28">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between mb-10 text-inkMuted/60">
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.045em] leading-[0.94] text-[#111111]" data-reveal>
+          LABS &amp; OPEN SOURCE.
+        </h2>
+
+        <div id="labsFilterBar" class="relative inline-flex flex-wrap items-center bg-white border border-black/[0.1] rounded-full p-1 self-start lg:self-auto" data-reveal style="--delay: 110ms;">
+          <div id="lab-filter-pill" class="pill-slider absolute top-1 bottom-1 left-0 rounded-full bg-[#111111] pointer-events-none z-0"></div>
+          <button type="button" data-lab-filter="all" class="lab-filter-btn relative z-10 px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white font-semibold transition-colors">ALL (10)</button>
+          <button type="button" data-lab-filter="OPEN SOURCE" class="lab-filter-btn relative z-10 px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-600 transition-colors">OPEN SOURCE</button>
+          <button type="button" data-lab-filter="LIVE APP" class="lab-filter-btn relative z-10 px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-600 transition-colors">LIVE APP</button>
+          <button type="button" data-lab-filter="TEMPLATE" class="lab-filter-btn relative z-10 px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-600 transition-colors">TEMPLATE</button>
+        </div>
+      </div>
+
+      <div id="labsListContainer" class="border-t border-black/[0.12] divide-y divide-black/[0.1]"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. EXPERIENCE & 1-LINE COMPANY LOGO MARQUEE (DARK #111111)
+       ============================================================ -->
+  <section id="experience" class="relative w-full bg-[#111111] text-white grid-lines-dark border-t border-white/[0.08] pt-0 pb-20 sm:pb-28">
+    <!-- 1-Line Monochrome Company Logo Marquee (No Caption Header) -->
+    <div class="w-full bg-[#EDEDED] text-[#111111] border-b border-black/[0.1] py-5 sm:py-6 overflow-hidden">
+      <div class="company-marquee-wrap overflow-hidden select-none">
+        <div id="companyMarqueeTrack" class="company-marquee-track items-center gap-10 sm:gap-14 px-6"></div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 pt-20 sm:pt-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.045em] leading-[0.94] text-white" data-reveal>
+          EXPERIENCE.
+        </h2>
+        <button type="button" id="printResumeBtn" class="btn-spring self-start lg:self-auto px-5 py-2.5 rounded-full bg-white text-[#111111] font-mono text-[11px] uppercase tracking-wider font-semibold">
+          Print / Save PDF ↗
+        </button>
+      </div>
+
+      <!-- Stepped Rainbow Career Spectrum Timeline -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-0 items-end border-b border-white/[0.12] mb-16">
+        <button type="button" data-jump-role="bee" class="group text-left lg:border-r border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] transition-colors flex flex-col justify-between min-h-[155px] lg:min-h-[175px]" data-reveal>
+          <div class="h-[3px] w-full rainbow-line"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-white">2019</span>
+              <span class="font-mono text-xs text-white/40 group-hover:text-white">↓</span>
+            </div>
+            <div class="mt-4">
+              <div class="font-mono text-[10px] font-semibold uppercase text-white">Bee Solution</div>
+              <p class="mt-1 font-mono text-[9px] uppercase text-white/50">React Dynamic CMS</p>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" data-jump-role="weyland" class="group text-left lg:border-r border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.09] transition-colors flex flex-col justify-between min-h-[155px] lg:min-h-[210px]" data-reveal style="--delay: 60ms;">
+          <div class="h-[3px] w-full rainbow-line"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-white">2021</span>
+              <span class="font-mono text-xs text-white/40 group-hover:text-white">↓</span>
+            </div>
+            <div class="mt-4">
+              <div class="font-mono text-[10px] font-semibold uppercase text-white">Weyland Indonesia</div>
+              <p class="mt-1 font-mono text-[9px] uppercase text-white/50">AtozGo Super App</p>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" data-jump-role="sphere" class="group text-left lg:border-r border-white/[0.1] bg-white/[0.05] hover:bg-white/[0.1] transition-colors flex flex-col justify-between min-h-[155px] lg:min-h-[245px]" data-reveal style="--delay: 120ms;">
+          <div class="h-[3px] w-full rainbow-line"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-white">2022</span>
+              <span class="font-mono text-xs text-white/40 group-hover:text-white">↓</span>
+            </div>
+            <div class="mt-4">
+              <div class="font-mono text-[10px] font-semibold uppercase text-white">BNI &amp; Sphere Global</div>
+              <p class="mt-1 font-mono text-[9px] uppercase text-white/50">Banking EDC &amp; Haleon</p>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" data-jump-role="alpha" class="group text-left lg:border-r border-white/[0.1] bg-white/[0.06] hover:bg-white/[0.11] transition-colors flex flex-col justify-between min-h-[155px] lg:min-h-[280px]" data-reveal style="--delay: 180ms;">
+          <div class="h-[3px] w-full rainbow-line"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-white">2025</span>
+              <span class="font-mono text-xs text-white/40 group-hover:text-white">↓</span>
+            </div>
+            <div class="mt-4">
+              <div class="font-mono text-[10px] font-semibold uppercase text-white">IDS &amp; Alpha Cipta</div>
+              <p class="mt-1 font-mono text-[9px] uppercase text-white/50">Sakti POJ, Web GIS, PARMA</p>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" data-jump-role="balimmo" class="group text-left bg-white/[0.08] hover:bg-white/[0.14] transition-colors flex flex-col justify-between min-h-[155px] lg:min-h-[320px]" data-reveal style="--delay: 240ms;">
+          <div class="h-[3px] w-full rainbow-line"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-white">2026</span>
+              <span class="font-mono text-xs text-cyan-300 group-hover:text-white">↓</span>
+            </div>
+            <div class="mt-4">
+              <div class="font-mono text-[10px] font-semibold uppercase text-cyan-300">Balimmo Group</div>
+              <p class="mt-1 font-mono text-[9px] uppercase text-white/60">PropTech SaaS Architecture</p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive Resume Accordion (All 7 Companies) -->
+      <div id="resumeAccordion" class="border-t border-white/[0.12] divide-y divide-white/[0.1]"></div>
+
+      <!-- Clean Minimal Education Row (No GPA/Score Badges, No Certifications) -->
+      <div class="mt-16 pt-12 border-t border-white/[0.12]" data-reveal>
+        <div class="font-mono text-[11px] uppercase tracking-wider text-white/50 mb-6">EDUCATION</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="pb-6 border-b md:border-b-0 border-white/[0.08]">
+            <div class="font-mono text-[11px] text-white/45 uppercase">Sep 2023 – Jul 2027 (Expected)</div>
+            <h3 class="font-display text-xl font-bold text-white mt-1.5">Universitas Komputer Indonesia</h3>
+            <p class="text-sm text-white/65 mt-1">S1 Information Systems</p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] text-white/45 uppercase">Aug 2016 – Jun 2019</div>
+            <h3 class="font-display text-xl font-bold text-white mt-1.5">SMKN 4 Bandung</h3>
+            <p class="text-sm text-white/65 mt-1">Software Engineering</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. TECH ARSENAL (28 ICON-ONLY TILES — NO MARQUEE, NO PROGRESS BARS)
+       ============================================================ -->
+  <section id="stack" class="relative w-full bg-[#EDEDED] grid-lines-light border-t border-black/[0.08] py-20 sm:py-28">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.045em] leading-[0.94] text-[#111111]" data-reveal>
+          TECH ARSENAL.
+        </h2>
+
+        <div id="stackFilterBar" class="relative inline-flex flex-wrap items-center bg-white border border-black/[0.1] rounded-full p-1 self-start lg:self-auto" data-reveal style="--delay: 110ms;">
+          <div id="stack-filter-pill" class="pill-slider absolute top-1 bottom-1 left-0 rounded-full bg-[#111111] pointer-events-none z-0"></div>
+          <button type="button" data-stack-filter="all" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-white font-semibold">ALL</button>
+          <button type="button" data-stack-filter="core" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-neutral-600">CORE PRODUCTION</button>
+          <button type="button" data-stack-filter="frontend" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-neutral-600">FRONTEND</button>
+          <button type="button" data-stack-filter="backend" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-neutral-600">BACKEND</button>
+          <button type="button" data-stack-filter="mobile" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-neutral-600">MOBILE</button>
+          <button type="button" data-stack-filter="cloud" class="stack-filter-btn relative z-10 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-wider text-neutral-600">CLOUD &amp; LABS</button>
+        </div>
+      </div>
+
+      <div id="iconArsenalGrid" class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));"></div>
+
+      <div class="mt-6 px-5 py-3.5 rounded-2xl bg-white border border-black/[0.1] font-mono text-[11px] text-neutral-600" id="stackHighlightText">
+        Hover any icon for tier · Click to inspect related shipped projects
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       9. FOOTER // ANTIGRAVITY × PRISMA.IO (CLEAN WATERMARK + ICONS)
+       ============================================================ -->
+  <footer id="antigravityFooter" class="relative w-full bg-[#0A0A0B] text-white grid-lines-dark overflow-hidden border-t border-white/[0.1]">
+    <div class="prisma-spotlight-bg pointer-events-none absolute inset-0 z-0"></div>
+    <div class="relative z-20 h-[2px] w-full rainbow-line"></div>
+
+    <div id="watermarkStage" class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 min-h-[380px] md:min-h-[480px] flex flex-col items-center justify-center overflow-hidden">
+      <!-- Sleek Minimal Monochrome Editorial Segmented Control -->
+      <div class="absolute top-6 right-5 sm:right-8 z-30 inline-flex items-center border border-white/[0.14] rounded-full p-0.5 bg-white/[0.03] backdrop-blur-sm font-mono text-[10px] uppercase tracking-wider">
+        <button id="modeZeroGBtn" type="button" class="px-3 py-1.5 rounded-full bg-white text-[#111111] font-semibold transition-colors">Zero-G</button>
+        <button id="modeDropBtn" type="button" class="px-3 py-1.5 rounded-full text-white/60 hover:text-white transition-colors">Drop</button>
+        <button id="modeResetBtn" type="button" class="px-3 py-1.5 rounded-full text-white/60 hover:text-white transition-colors border-l border-white/[0.12] rounded-l-none ml-0.5">Reset</button>
+      </div>
+
+      <!-- 12 Floating Icon-Only Zero-G Physics Orbs -->
+      <div id="antigravityLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+
+      <!-- Clean Giant Full-Bleed Kinetic Wordmark CHAIRIL -->
+      <div class="relative z-10 text-center w-full py-16">
+        <div id="giantWordmark" class="font-display font-bold uppercase leading-[0.82] tracking-[-0.06em] flex items-center justify-center flex-nowrap" style="font-size: clamp(4.2rem, 18vw, 19rem);">
+          <span class="watermark-letter">C</span>
+          <span class="watermark-letter">H</span>
+          <span class="watermark-letter">A</span>
+          <span class="watermark-letter">I</span>
+          <span class="watermark-letter">R</span>
+          <span class="watermark-letter">I</span>
+          <span class="watermark-letter">L</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Bottom Bar with Inline SVG Icons (Safe z-30 above physics stage) -->
+    <div class="relative z-30 w-full max-w-[1440px] mx-auto px-5 sm:px-8 py-6 border-t border-white/[0.1] bg-[#0A0A0B]/90 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-3">
+        <button type="button" data-copy="chairilraffi@gmail.com" class="btn-spring text-white/85 hover:text-white inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-white/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>chairilraffi@gmail.com</span>
+        </button>
+
+        <a href="#" data-toast-link="GitHub — github.com/chairilrafi" class="btn-spring text-white/70 hover:text-white inline-flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <a href="#" data-toast-link="LinkedIn — linkedin.com/in/chairil-rafi-705510180" class="btn-spring text-white/70 hover:text-white inline-flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-white/45">
+        <span>© 2026 Chairil Rafi Purnama</span>
+        <button type="button" data-nav-jump="hero" class="btn-spring px-4 py-2 rounded-full bg-white text-[#111111] font-semibold">
+          Back to Top ↑
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODAL: QUICK EMAIL CONTACT
+       ============================================================ -->
+  <div id="emailModal" class="modal-wrap fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-box w-full max-w-lg rounded-2xl bg-[#111111] text-white border border-white/[0.14] overflow-hidden shadow-2xl">
+      <div class="h-[3px] w-full rainbow-line"></div>
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center justify-between pb-4 border-b border-white/[0.1]">
+          <span class="font-mono text-xs uppercase tracking-wider text-white/60">Get In Touch</span>
+          <button type="button" data-close-modal="emailModal" class="btn-spring w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">✕</button>
+        </div>
+        <h3 class="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]">Let's Build Something.</h3>
+        <p class="mt-2 text-sm text-white/70 leading-relaxed">
+          Open to engineering collaborations, architecture consulting, and remote product roles. Email has been copied to your clipboard.
+        </p>
+        <div class="mt-5 p-4 rounded-xl bg-white/[0.05] border border-white/[0.12] flex items-center justify-between gap-3">
+          <span class="font-mono text-sm text-cyan-300 truncate">chairilraffi@gmail.com</span>
+          <button type="button" data-copy="chairilraffi@gmail.com" class="btn-spring shrink-0 px-3.5 py-1.5 rounded-full bg-white text-[#111111] font-mono text-[10px] font-semibold uppercase">Copy</button>
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <a href="#" data-toast-link="LinkedIn — linkedin.com/in/chairil-rafi-705510180" class="btn-spring py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-center font-mono text-xs uppercase hover:bg-white/[0.12]">LinkedIn ↗</a>
+          <a href="#" data-toast-link="GitHub — github.com/chairilrafi" class="btn-spring py-3 rounded-xl bg-white/[0.06] border border-white/[0.12] text-center font-mono text-xs uppercase hover:bg-white/[0.12]">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: CASE STUDY & LAB REPO INSPECT MODAL
+       ============================================================ -->
+  <div id="detailModal" class="modal-wrap fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-box w-full max-w-2xl rounded-2xl bg-white text-[#111111] border border-black/[0.1] overflow-hidden shadow-2xl">
+      <div class="h-[3px] w-full rainbow-line"></div>
+      <div id="detailModalBody" class="p-6 sm:p-8 max-h-[85vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastPill" class="toast-pill fixed bottom-6 left-1/2 z-[90] px-5 py-3 rounded-full bg-[#111111] text-white border border-white/15 shadow-2xl font-mono text-xs flex items-center gap-2.5 max-w-[92vw]">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastText" class="truncate">Copied</span>
+  </div>
+
+  <!-- ============================================================
+       VANILLA JS: ZERO-ERROR MODULAR INITIALIZERS
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. 28-ICON TECH REGISTRY */
+      const STACK_CATALOG = [
+        { name: 'Next.js', cats: ['core', 'frontend'], tier: 'Core Production', devicon: 'devicon-nextjs-plain', darkInvert: true, projects: 'Villa Management SaaS, Web GIS Kampar, Alpha POS, safir-booking-engine' },
+        { name: 'React', cats: ['core', 'frontend'], tier: 'Core Production', devicon: 'devicon-react-original colored', projects: 'Villa Management, dompet-finance, kinetik-admin-cms, Pajang CMS' },
+        { name: 'Vue.js', cats: ['core', 'frontend'], tier: 'Core Production', devicon: 'devicon-vuejs-plain colored', projects: 'PARMA CRM & PJP Web Dashboard' },
+        { name: 'TypeScript', cats: ['core', 'frontend'], tier: 'Core Production', devicon: 'devicon-typescript-plain colored', projects: 'Villa Management SaaS, NestJS Monorepo, kinetik-admin-cms' },
+        { name: 'Tailwind CSS', cats: ['core', 'frontend'], tier: 'Core Production', devicon: 'devicon-tailwindcss-original colored', projects: 'Multi-Tenant SaaS Dashboards & prismafolio-kit' },
+        { name: 'Golang', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-go-original-wordmark colored', projects: 'PARMA API, Alpha POS Backend, DRC Haleon, tripay-hub-go' },
+        { name: 'NestJS', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-nestjs-original colored', projects: 'Villa Management Microservices SaaS, safir-booking-engine' },
+        { name: 'Laravel', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-laravel-original colored', projects: 'Villa Construction CRM, Accounting & Odoo Workflows' },
+        { name: 'Python', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-python-plain colored', projects: 'PARMA Computer Vision AI, vision-audit-py' },
+        { name: 'FastAPI', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-fastapi-plain colored', projects: 'Villa Management Image Compression & vision-audit-py' },
+        { name: '.NET Core', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-dotnetcore-plain colored', projects: 'dompet-finance Personal Finance Backend API' },
+        { name: 'Rust', cats: ['backend', 'cloud'], tier: 'Active / OSS', activeDot: true, devicon: 'devicon-rust-original', darkInvert: true, projects: 'oxide-bucket-compress (Zero-Copy Parallel S3/MinIO Image Compressor)' },
+        { name: 'Spring Boot', cats: ['backend', 'cloud'], tier: 'Active / Cloud', activeDot: true, devicon: 'devicon-spring-original colored', projects: 'spring-azure-kit (Spring Boot 3 + Azure Service Bus Microservice)' },
+        { name: 'Flutter', cats: ['core', 'mobile'], tier: 'Core Production', devicon: 'devicon-flutter-plain colored', projects: 'Villa Management App, Alpha POS, AtozGo, Sakti POJ, DRC Haleon, hade-hris' },
+        { name: 'Dart', cats: ['core', 'mobile'], tier: 'Core Production', devicon: 'devicon-dart-plain colored', projects: 'Cross-Platform Mobile & Flutter Web Applications' },
+        { name: 'Kotlin', cats: ['core', 'mobile'], tier: 'Core Production', devicon: 'devicon-kotlin-plain colored', projects: 'BNI Agen 46 Banking App, EDC Hardware, flutter-offline-sync' },
+        { name: 'Android', cats: ['core', 'mobile'], tier: 'Core Production', devicon: 'devicon-android-plain colored', projects: 'Native Android to Flutter Migration & Play Store Releases' },
+        { name: 'PostgreSQL', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-postgresql-plain colored', projects: 'Villa SaaS, Alpha POS, PARMA, DRC Haleon, safir-booking-engine' },
+        { name: 'Redis', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-redis-plain colored', projects: 'Villa Management Caching, tripay-hub-go, safir-booking-engine' },
+        { name: 'MS SQL Server', cats: ['core', 'backend'], tier: 'Core Production', devicon: 'devicon-microsoftsqlserver-plain colored', projects: 'Dompet Personal Finance Relational Store' },
+        { name: 'Docker', cats: ['core', 'cloud'], tier: 'Core Production', devicon: 'devicon-docker-plain colored', projects: 'Containerized Microservices, oxide-bucket-compress, spring-azure-kit' },
+        { name: 'AWS', cats: ['cloud'], tier: 'Active / Cloud', activeDot: true, devicon: 'devicon-amazonwebservices-plain-wordmark colored', projects: 'oxide-bucket-compress S3 Pipeline & vision-audit-py Cloud Deploy' },
+        { name: 'Azure', cats: ['cloud'], tier: 'Active / Cloud', activeDot: true, devicon: 'devicon-azure-plain colored', projects: 'spring-azure-kit (Azure Service Bus & Cloud Infra)' },
+        { name: 'GitHub Actions', cats: ['core', 'cloud'], tier: 'Core Production', devicon: 'devicon-githubactions-plain colored', projects: 'CI/CD Pipelines & Automated Store/Docker Releases' },
+        {
+          name: 'MinIO', cats: ['core', 'cloud'], tier: 'Core Production',
+          svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="6" fill="#C72C48"/><path d="M9 22V10L16 17L23 10V22" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+          projects: 'S3-Compatible Object Storage for Villa SaaS & oxide-bucket-compress'
+        },
+        {
+          name: 'Nomad', cats: ['core', 'cloud'], tier: 'Core Production',
+          svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#00CA8E"/><path d="M11 21V11L21 21V11" stroke="#0B1F19" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+          projects: 'Cluster Orchestration for Villa Management Microservices'
+        },
+        {
+          name: 'Consul', cats: ['core', 'cloud'], tier: 'Core Production',
+          svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#F24C53" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="4.5" fill="#F24C53"/></svg>',
+          projects: 'Service Discovery & Config Mesh for Villa Management SaaS'
+        },
+        {
+          name: 'Odoo', cats: ['core', 'backend'], tier: 'Core Production',
+          svg: '<svg class="w-7 h-7" viewBox="0 0 32 32" fill="none"><circle cx="11" cy="16" r="5" stroke="#A24689" stroke-width="3"/><circle cx="21" cy="16" r="5" stroke="#714B67" stroke-width="3"/></svg>',
+          projects: 'Digital Contract Signing Workflows in Villa Construction CRM'
+        }
+      ];
+
+      function findStack(rawName) {
+        const clean = String(rawName || '').toLowerCase().trim();
+        return STACK_CATALOG.find(function (item) {
+          const n = item.name.toLowerCase();
+          return n === clean ||
+            (clean === '.net' && n === '.net core') ||
+            (clean === 'spring' && n === 'spring boot') ||
+            n.includes(clean);
+        });
+      }
+
+      function renderGlyph(item, sizeClass, onDark) {
+        if (!item) return '';
+        if (item.svg) {
+          return '<span class="stack-glyph inline-flex items-center justify-center">' + item.svg + '</span>';
+        }
+        const colorFix = item.darkInvert ? (onDark ? ' text-white' : ' text-[#111111]') : '';
+        return '<i class="stack-glyph ' + item.devicon + ' ' + sizeClass + colorFix + ' leading-none"></i>';
+      }
+
+      function renderMiniBadges(names, onDark) {
+        const boxCls = onDark
+          ? 'bg-white/[0.07] border-white/[0.14] hover:border-white/40'
+          : 'bg-white border-black/[0.1] hover:border-[#111111]';
+        return names.map(function (n) {
+          const item = findStack(n);
+          if (!item) return '';
+          const glyph = item.svg
+            ? '<span class="stack-glyph inline-flex items-center justify-center scale-[0.62]">' + item.svg + '</span>'
+            : '<i class="stack-glyph ' + item.devicon + ' text-[15px] leading-none' + (item.darkInvert ? (onDark ? ' text-white' : ' text-[#111111]') : '') + '"></i>';
+          return '<span class="mini-icon-badge w-8 h-8 rounded-lg border ' + boxCls + ' inline-flex items-center justify-center cursor-default">' +
+            glyph +
+            '<span class="icon-tooltip px-2.5 py-1 rounded-full bg-[#111111] text-white border border-white/15 font-mono text-[9px] uppercase tracking-wider shadow-xl">' + item.name + '</span>' +
+          '</span>';
+        }).join('');
+      }
+
+      /* 2. SOLUTION ARCHITECTURE ORGANIC CONSTELLATION SCENARIOS */
+      const ARCH_SCENARIOS = {
+        launch: {
+          summary: 'Single deployable core · Shared database · Built to ship',
+          orbs: [
+            { left: '10%', top: '12%' },
+            { left: '54%', top: '26%' },
+            { left: '34%', top: '62%' }
+          ],
+          nodes: [
+            { id: 'web', label: 'Next.js', stack: 'Next.js', x: 18, y: 27, glow: 'rgba(255,255,255,0.42)' },
+            { id: 'mobile', label: 'Flutter', stack: 'Flutter', x: 18, y: 71, glow: 'rgba(56,189,248,0.5)' },
+            { id: 'core', label: 'Laravel', stack: 'Laravel', x: 50, y: 49, core: true, glow: 'rgba(249,115,22,0.52)' },
+            { id: 'db', label: 'PostgreSQL', stack: 'PostgreSQL', x: 82, y: 30, glow: 'rgba(96,165,250,0.52)' },
+            { id: 'ops', label: 'Docker', stack: 'Docker', x: 82, y: 70, glow: 'rgba(34,211,238,0.5)' }
+          ],
+          edges: [
+            ['web', 'core'],
+            ['mobile', 'core'],
+            ['core', 'db'],
+            ['core', 'ops']
+          ]
+        },
+        scale: {
+          summary: 'Multi-tenant services · Hot cache & object storage · Horizontal scale',
+          orbs: [
+            { left: '22%', top: '20%' },
+            { left: '62%', top: '14%' },
+            { left: '48%', top: '64%' }
+          ],
+          nodes: [
+            { id: 'web', label: 'Next.js', stack: 'Next.js', x: 16, y: 26, glow: 'rgba(255,255,255,0.42)' },
+            { id: 'mobile', label: 'Flutter', stack: 'Flutter', x: 16, y: 72, glow: 'rgba(56,189,248,0.5)' },
+            { id: 'core', label: 'NestJS / Go', stack: 'NestJS', x: 48, y: 49, core: true, glow: 'rgba(239,68,68,0.5)' },
+            { id: 'cache', label: 'Redis', stack: 'Redis', x: 81, y: 21, glow: 'rgba(248,113,113,0.5)' },
+            { id: 'storage', label: 'MinIO', stack: 'MinIO', x: 85, y: 51, glow: 'rgba(244,63,94,0.5)' },
+            { id: 'cloud', label: 'Cloud', stack: 'AWS', x: 78, y: 80, glow: 'rgba(251,146,60,0.5)' }
+          ],
+          edges: [
+            ['web', 'core'],
+            ['mobile', 'core'],
+            ['core', 'cache'],
+            ['core', 'storage'],
+            ['core', 'cloud']
+          ]
+        },
+        modernize: {
+          summary: 'Unified API hub · ERP & payment rails · Zero-downtime bridge',
+          orbs: [
+            { left: '46%', top: '12%' },
+            { left: '14%', top: '46%' },
+            { left: '62%', top: '58%' }
+          ],
+          nodes: [
+            { id: 'clients', label: 'Web / Mobile', stack: 'React', x: 16, y: 48, glow: 'rgba(56,189,248,0.5)' },
+            { id: 'hub', label: 'Go API Hub', stack: 'Golang', x: 48, y: 48, core: true, glow: 'rgba(34,211,238,0.55)' },
+            { id: 'erp', label: 'Odoo ERP', stack: 'Odoo', x: 79, y: 20, glow: 'rgba(192,132,252,0.55)' },
+            { id: 'pay', label: 'Payments', stack: 'Docker', x: 84, y: 48, glow: 'rgba(52,211,153,0.52)' },
+            { id: 'ai', label: 'Rust / AI', stack: 'Rust', x: 79, y: 78, glow: 'rgba(251,146,60,0.52)' },
+            { id: 'db', label: 'PostgreSQL', stack: 'PostgreSQL', x: 48, y: 83, glow: 'rgba(96,165,250,0.5)' }
+          ],
+          edges: [
+            ['clients', 'hub'],
+            ['hub', 'erp'],
+            ['hub', 'pay'],
+            ['hub', 'ai'],
+            ['hub', 'db']
+          ]
+        }
+      };
+
+      /* 3. 6 FLAGSHIP PLATFORMS */
+      const FLAGSHIP_WORKS = [
+        {
+          id: 'villa-saas',
+          eyebrow: '2026 · HOSPITALITY / MULTI-TENANT PMS',
+          title: 'Villa Management SaaS',
+          desc: 'Omnichannel PMS uniting Airbnb, Booking.com & Trip.com via ChannelX with per-villa P&L reporting and role-based task scheduling.',
+          aspect: 'aspect-[16/10]',
+          stack: ['Next.js', 'NestJS', 'Flutter', 'PostgreSQL', 'Redis', 'MinIO', 'Docker', 'Nomad', 'Consul'],
+          details: [
+            'Migrated webhook-based monolith into scalable <strong>NestJS (Prisma + Fastify)</strong> microservices with PostgreSQL, Redis, MinIO, Docker, Nomad &amp; Consul.',
+            'Built dedicated portals for <strong>Tenants, Master Admins, and Villa Owners</strong> with real-time financial &amp; property performance analytics.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#0F2C2A] p-4 flex flex-col justify-between text-white">' +
+              '<div class="flex items-center justify-between font-mono text-[8px] text-teal-200/75"><span>BALIMMO PMS</span><span class="text-emerald-300">● CHANNELX LIVE</span></div>' +
+              '<div class="grid grid-cols-3 gap-1.5 my-auto">' +
+                '<div class="rounded-lg bg-white/10 p-2"><div class="font-mono text-[7px] text-teal-200/70">OCCUPANCY</div><div class="font-display text-sm font-bold">94.2%</div></div>' +
+                '<div class="rounded-lg bg-white/10 p-2"><div class="font-mono text-[7px] text-teal-200/70">OTAs SYNC</div><div class="font-display text-sm font-bold">3 HUBS</div></div>' +
+                '<div class="rounded-lg bg-white/10 p-2"><div class="font-mono text-[7px] text-teal-200/70">PORTALS</div><div class="font-display text-sm font-bold">MULTI</div></div>' +
+              '</div>' +
+              '<div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden"><div class="h-full w-4/5 bg-teal-300 rounded-full"></div></div>' +
+            '</div>'
+        },
+        {
+          id: 'villa-crm',
+          eyebrow: '2026 · PROPTECH / ACCOUNTING & ODOO',
+          title: 'Villa Construction CRM',
+          desc: 'Internal Laravel CRM featuring dynamic ROI proposal generators, structured accounting, and Odoo digital contract signing.',
+          aspect: 'aspect-square',
+          stack: ['Laravel', 'PostgreSQL', 'Odoo', 'Docker'],
+          details: [
+            'Engineered leads, prospects, projects, billing transactions (estimates, fundcalls, contracts), recurring billing, and contractor payments.',
+            'Integrated <strong>Odoo</strong> for automated digital document signing across construction and sales operations.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#163632] p-4 flex flex-col justify-between text-white">' +
+              '<div class="flex items-center justify-between font-mono text-[8px] text-emerald-200/75"><span>BALIMMO CRM</span><span>ODOO SIGN</span></div>' +
+              '<div class="rounded-xl bg-white text-[#111111] p-3 space-y-2 shadow-lg my-auto">' +
+                '<div class="flex justify-between items-center font-mono text-[8px] text-neutral-500"><span>LEAD ANALYTICS</span><span class="text-emerald-600 font-bold">3,057</span></div>' +
+                '<div class="flex items-end gap-1.5 h-14 pt-2">' +
+                  '<div class="flex-1 bg-teal-600/25 h-1/2 rounded-t"></div>' +
+                  '<div class="flex-1 bg-teal-600/50 h-3/4 rounded-t"></div>' +
+                  '<div class="flex-1 bg-teal-600 h-full rounded-t"></div>' +
+                  '<div class="flex-1 bg-amber-500 h-4/5 rounded-t"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="font-mono text-[8px] text-teal-200/75">PROPOSALS · FUNDCALLS · P&amp;L</div>' +
+            '</div>'
+        },
+        {
+          id: 'alpha-pos',
+          eyebrow: '2025 · RETAIL / OFFLINE-FIRST SYNC',
+          title: 'Alpha POS',
+          desc: 'Lightweight Point-of-Sale featuring offline-first synchronization that reduces server load and guarantees uninterrupted checkout.',
+          aspect: 'aspect-[3/4]',
+          stack: ['Flutter', 'Golang', 'Next.js', 'PostgreSQL'],
+          details: [
+            'Architected cross-platform <strong>Flutter Mobile (Android &amp; iOS), Next.js Web</strong>, and high-throughput Golang + PostgreSQL backend.',
+            'Built resilient <strong>local queue synchronization</strong> for zero-downtime retail merchant transactions.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#1D4ED8] p-4 flex flex-col justify-between items-center text-white">' +
+              '<div class="w-full flex justify-between font-mono text-[8px] text-blue-100/80"><span>ALPHA POS</span><span>OFFLINE SYNC</span></div>' +
+              '<div class="w-32 h-48 rounded-[22px] bg-white text-[#111111] p-2.5 shadow-2xl flex flex-col justify-between my-auto">' +
+                '<div class="w-8 h-1 bg-neutral-200 rounded-full mx-auto"></div>' +
+                '<div class="rounded-lg bg-blue-50 p-2"><div class="font-mono text-[7px] text-blue-600">KAS SAAT INI</div><div class="font-display text-xs font-bold">Rp80.000</div></div>' +
+                '<div class="grid grid-cols-2 gap-1">' +
+                  '<div class="h-8 rounded bg-neutral-100"></div><div class="h-8 rounded bg-neutral-100"></div>' +
+                  '<div class="h-8 rounded bg-neutral-100"></div><div class="h-8 rounded bg-blue-600"></div>' +
+                '</div>' +
+                '<div class="h-1 w-10 bg-neutral-300 rounded-full mx-auto"></div>' +
+              '</div>' +
+              '<div class="font-mono text-[8px] text-blue-100/80">ANDROID · IOS · WEB</div>' +
+            '</div>'
+        },
+        {
+          id: 'parma-gis',
+          eyebrow: '2025 · FIELD CRM + VISION AI & GIS',
+          title: 'PARMA & Web GIS',
+          desc: 'Field CRM serving 150+ daily canvassers with Computer Vision AI auditing alongside Kab. Kampar Government regional Web GIS.',
+          aspect: 'aspect-[16/10]',
+          stack: ['Next.js', 'Vue.js', 'Flutter', 'Golang', 'Python', 'FastAPI'],
+          details: [
+            'Delivered PARMA (Flutter, Vue.js, Golang, PostgreSQL) serving <strong>150+ daily active field canvassers</strong> with automated Computer Vision object detection.',
+            'Spearheaded <strong>Next.js Web GIS</strong> for Kab. Kampar Government for land mapping, certificate tracking, and land-use classification.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#121826] p-4 flex flex-col justify-between text-white relative overflow-hidden">' +
+              '<svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 260 160" fill="none"><path d="M0 50 Q70 20 140 70 T260 60" stroke="#22D3EE" stroke-width="1.2"/><path d="M0 110 Q90 80 170 120 T260 100" stroke="#A855F7" stroke-width="1.2"/><rect x="85" y="32" width="90" height="72" stroke="#22D3EE" stroke-dasharray="4 3"/></svg>' +
+              '<div class="relative z-10 flex justify-between font-mono text-[8px] text-cyan-300"><span>PARMA + WEB GIS</span><span>150+ DAU</span></div>' +
+              '<div class="relative z-10 mt-auto flex items-center justify-between bg-white/10 backdrop-blur-sm rounded-lg p-2 font-mono text-[8px]"><span>VISION AI AUDIT</span><span class="text-emerald-300">ACTIVE</span></div>' +
+            '</div>'
+        },
+        {
+          id: 'atozgo-bni',
+          eyebrow: '2021–2022 · SUPER APP & FINTECH EDC',
+          title: 'AtozGo Super App & BNI Agen 46',
+          desc: 'Native Android to Flutter Super App migration alongside high-urgency Kotlin BNI Agen 46 banking app with EDC hardware connectivity.',
+          aspect: 'aspect-[4/3]',
+          stack: ['Flutter', 'Kotlin', 'Android'],
+          details: [
+            'Rebuilt AtozGo Super App &amp; migrated AtozPay Fintech to Flutter, cutting development time by <strong>50%</strong> across iOS &amp; Android.',
+            'Accelerated Phase 1 delivery of <strong>BNI Agen 46</strong> with Debit &amp; TapCash EDC hardware integration.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#C2410C] p-4 flex items-center justify-center gap-2.5 text-white">' +
+              '<div class="w-24 h-36 rounded-[18px] bg-white text-[#111111] p-2 shadow-xl flex flex-col justify-between">' +
+                '<div class="font-display text-[9px] font-bold text-orange-600">atozGO</div>' +
+                '<div class="h-10 rounded-lg bg-orange-100"></div>' +
+                '<div class="grid grid-cols-3 gap-1"><div class="h-5 rounded bg-orange-500"></div><div class="h-5 rounded bg-orange-200"></div><div class="h-5 rounded bg-orange-200"></div></div>' +
+              '</div>' +
+              '<div class="space-y-1.5 font-mono text-[8px]">' +
+                '<div class="px-2 py-1 rounded bg-white/15">-50% DEV TIME</div>' +
+                '<div class="px-2 py-1 rounded bg-white/15">BNI AGEN 46</div>' +
+                '<div class="px-2 py-1 rounded bg-white/15">EDC TAPCASH</div>' +
+              '</div>' +
+            '</div>'
+        },
+        {
+          id: 'sakti-drc',
+          eyebrow: '2022–2024 · ENTERPRISE HRIS & FIELD SALES',
+          title: 'Sakti POJ & DRC Haleon',
+          desc: 'Real-time multi-role HRIS attendance platform alongside resilient semi-offline field sales app for 500+ Unilever canvassers.',
+          aspect: 'aspect-[4/3]',
+          stack: ['Flutter', 'Golang', 'PostgreSQL'],
+          details: [
+            'Engineered DRC (Digital Record Card) for PT. Haleon using Flutter, Golang &amp; PostgreSQL for <strong>500+ daily active Unilever canvassers</strong>.',
+            'Pivoted internal HRIS into <strong>Sakti POJ</strong> for PT. Pesona Optima Jasa with multi-role access, permits, payslips &amp; monitoring dashboard.'
+          ],
+          mockup:
+            '<div class="w-full h-full bg-[#166534] p-4 flex flex-col justify-between text-white">' +
+              '<div class="flex justify-between font-mono text-[8px] text-emerald-200"><span>SAKTI POJ</span><span>DRC HALEON</span></div>' +
+              '<div class="grid grid-cols-2 gap-2 my-auto">' +
+                '<div class="rounded-xl bg-white text-[#111111] p-2.5"><div class="font-mono text-[7px] text-emerald-700 font-bold">HRIS</div><div class="font-display text-xs font-bold mt-0.5">MULTI-ROLE</div></div>' +
+                '<div class="rounded-xl bg-[#111111] text-white p-2.5"><div class="font-mono text-[7px] text-cyan-400 font-bold">FIELD</div><div class="font-display text-xs font-bold mt-0.5">500+ DAU</div></div>' +
+              '</div>' +
+              '<div class="font-mono text-[8px] text-emerald-100/80">FLUTTER · GOLANG · POSTGRESQL</div>' +
+            '</div>'
+        }
+      ];
+
+      /* 4. 10 DUMMY LABS & OPEN SOURCE REPOS */
+      const LAB_REPOS = [
+        { id: 'oxide-bucket-compress', name: 'oxide-bucket-compress', cat: 'OPEN SOURCE', year: '2026', badge: '★ 148', summary: 'Zero-copy Rust CLI & S3/MinIO bucket image compressor converting JPEG/PNG to WebP/AVIF in parallel.', primaryStack: 'Rust', stack: ['Rust', 'AWS', 'MinIO', 'Docker'], stats: { lang: 'Rust 1.82', license: 'MIT', perf: '68% Avg Reduction' } },
+        { id: 'dompet-finance', name: 'dompet-finance', cat: 'LIVE APP', year: '2026', badge: 'v2.4', summary: 'Personal money management & multi-wallet cashflow tracker with smart budgeting & recurring projections.', primaryStack: '.NET Core', stack: ['React', '.NET', 'PostgreSQL', 'Docker'], stats: { lang: 'TypeScript / C#', license: 'Live Web App', perf: 'Sub-40ms Queries' } },
+        { id: 'hade-hris', name: 'hade-hris', cat: 'LIVE APP', year: '2025', badge: 'v1.8', summary: 'Modular HRIS web & mobile suite with geofenced attendance, shift rosters, and payroll export.', primaryStack: 'Flutter', stack: ['Flutter', 'Golang', 'PostgreSQL', 'Redis'], stats: { lang: 'Dart / Go', license: 'Live SaaS', perf: '200+ Active Users' } },
+        { id: 'kinetik-admin-cms', name: 'kinetik-admin-cms', cat: 'TEMPLATE', year: '2026', badge: '★ 94', summary: 'Modern fintech & SaaS Admin CMS template (React 19, TypeScript, TanStack Table/Router, dark mode).', primaryStack: 'React', stack: ['React', 'TypeScript', 'Next.js'], stats: { lang: 'TypeScript', license: 'MIT Template', perf: '99 Lighthouse' } },
+        { id: 'safir-booking-engine', name: 'safir-booking-engine', cat: 'LIVE APP', year: '2026', badge: 'v1.5', summary: 'Multi-tenant direct online booking platform with 12-min slot locks, promo codes, and QR check-in.', primaryStack: 'Next.js', stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Redis'], stats: { lang: 'TypeScript', license: 'Live Product', perf: 'Zero Double-Bookings' } },
+        { id: 'prismafolio-kit', name: 'prismafolio-kit', cat: 'TEMPLATE', year: '2026', badge: '★ 72', summary: 'Swiss editorial portfolio starter with scroll-driven word illumination and zero-G physics footer.', primaryStack: 'TypeScript', stack: ['Next.js', 'TypeScript', 'React'], stats: { lang: 'TypeScript', license: 'MIT Starter', perf: '60fps GPU Motion' } },
+        { id: 'tripay-hub-go', name: 'tripay-hub-go', cat: 'OPEN SOURCE', year: '2025', badge: '★ 61', summary: 'Lightweight Golang payment hub & HMAC webhook router for QRIS, Virtual Accounts, and e-wallets.', primaryStack: 'Golang', stack: ['Golang', 'Redis', 'Docker'], stats: { lang: 'Go 1.23', license: 'Apache-2.0', perf: 'Idempotent Webhooks' } },
+        { id: 'vision-audit-py', name: 'vision-audit-py', cat: 'OPEN SOURCE', year: '2025', badge: '★ 53', summary: 'FastAPI computer-vision microservice for automated retail shelf product & foot-traffic counting.', primaryStack: 'Python', stack: ['Python', 'FastAPI', 'Docker', 'AWS'], stats: { lang: 'Python 3.12', license: 'MIT', perf: 'Real-Time ONNX' } },
+        { id: 'flutter-offline-sync', name: 'flutter-offline-sync', cat: 'OPEN SOURCE', year: '2025', badge: '★ 87', summary: 'Offline-first local queue & conflict-resolution sync engine for field-sales mobile apps.', primaryStack: 'Flutter', stack: ['Flutter', 'Kotlin', 'PostgreSQL'], stats: { lang: 'Dart / Kotlin', license: 'MIT Package', perf: 'Zero Data Loss' } },
+        { id: 'spring-azure-kit', name: 'spring-azure-kit', cat: 'TEMPLATE', year: '2026', badge: '★ 39', summary: 'Production Spring Boot 3 microservice starter with Azure Service Bus, PostgreSQL, and Docker health checks.', primaryStack: 'Spring Boot', stack: ['Spring', 'Azure', 'PostgreSQL', 'Docker'], stats: { lang: 'Java 21 / Spring 3', license: 'MIT Starter', perf: 'Cloud-Native Ready' } }
+      ];
+
+      /* 5. ALL 7 RESUME ROLES */
+      const RESUME_ROLES = [
+        {
+          id: 'balimmo',
+          company: 'PT. Balimmo Development Group',
+          location: 'Bali, Indonesia',
+          period: 'Jan 2026 – Present',
+          role: 'Senior Full Stack Developer',
+          stack: ['Next.js', 'NestJS', 'Laravel', 'Odoo', 'Flutter', 'PostgreSQL', 'MinIO', 'Redis', 'Docker', 'Nomad', 'Consul'],
+          bullets: [
+            'Spearheaded end-to-end architecture of two interconnected platforms: the internal <strong>Villa Construction CRM</strong> and the greenfield <strong>Villa Management multi-tenant SaaS</strong>.',
+            'Engineered Villa Construction on Laravel with dynamic ROI proposal generators, structured accounting, and <strong>Odoo digital contract signing</strong>.',
+            'Migrated Villa Management into scalable microservices using <strong>NestJS (Prisma + Fastify), PostgreSQL, MinIO, Redis, Docker, Nomad &amp; Consul</strong>.',
+            'Unified Airbnb, Booking.com &amp; Trip.com via <strong>ChannelX</strong> into a central PMS/omnichannel hub with per-villa P&amp;L reporting.'
+          ]
+        },
+        {
+          id: 'alpha',
+          company: 'PT. Alpha Cipta Teknologi',
+          location: 'Bandung, Indonesia',
+          period: 'Jun 2025 – Dec 2025',
+          role: 'Senior Full Stack Developer & IT Consultant',
+          stack: ['Next.js', 'Golang', 'PostgreSQL', 'Vue.js', 'Flutter', 'React', '.NET Core', 'Python'],
+          bullets: [
+            'Spearheaded a <strong>Next.js Web GIS platform</strong> for Kab. Kampar Government for regional land mapping and certificate tracking.',
+            'Led end-to-end engineering of PARMA (CRM &amp; PJP) across Golang, PostgreSQL, Vue.js &amp; Flutter utilized by <strong>150+ daily active field canvassers</strong>.',
+            'Architected offline-first <strong>Alpha POS</strong> and engineered <strong>Dompet</strong> personal finance (.NET Core + React).',
+            'Pioneered <strong>Computer Vision AI</strong> research inside PARMA mobile for automated product &amp; foot-traffic counting.'
+          ]
+        },
+        {
+          id: 'ids',
+          company: 'PT. Inovasi Dinamika Solusi',
+          location: 'Bandung, Indonesia',
+          period: 'Dec 2022 – May 2025',
+          role: 'Senior Mobile Developer & IT Consultant',
+          stack: ['Flutter', 'Dart', 'Android'],
+          bullets: [
+            'Directed the Mobile Development Team in building and scaling internal and client-facing Flutter solutions with <strong>full Play Store &amp; App Store releases</strong>.',
+            'Designed <strong>IDS Attendance</strong> HRIS and pivoted it into <strong>Sakti POJ</strong> for PT. Pesona Optima Jasa with multi-role access and task delegation.',
+            'Built Rabbani Mobile E-Commerce in Flutter with TriPay Payment Gateway and modernized Ticmi Data on Flutter Web.'
+          ]
+        },
+        {
+          id: 'sphere',
+          company: 'PT. Sphere Global Solusi',
+          location: 'Bandung, Indonesia',
+          period: 'Mar 2022 – Nov 2022',
+          role: 'Senior Full Stack Developer & Team Lead',
+          stack: ['Flutter', 'Golang', 'PostgreSQL', 'React'],
+          bullets: [
+            'Engineered DRC (Digital Record Card) for PT. Haleon using Flutter, Golang &amp; PostgreSQL serving <strong>500+ daily active Unilever canvassers</strong> with semi-offline sync.',
+            'Developed <strong>HADE</strong> mobile HRIS serving <strong>200+ active users</strong> with tool lending management and drawing previews.',
+            'Led multi-platform frontend development of the <strong>Pajang E-commerce</strong> ecosystem unifying Customer Mobile, Windows POS &amp; React Admin CMS.'
+          ]
+        },
+        {
+          id: 'cahya',
+          company: 'PT. Cahya Acitya Indonesia',
+          location: 'Jakarta, Indonesia',
+          period: 'Jan 2022 – Mar 2022',
+          role: 'Kotlin Developer (BNI Agen 46)',
+          stack: ['Kotlin', 'Android'],
+          bullets: [
+            'Accelerated Phase 1 delivery of the <strong>BNI Agen 46</strong> mobile banking app under a high-urgency timeline for Bank Negara Indonesia.',
+            'Integrated <strong>hardware-level EDC machine connectivity</strong> for Debit card and TapCash transactions.'
+          ]
+        },
+        {
+          id: 'weyland',
+          company: 'PT. Weyland Indonesia Perkasa',
+          location: 'Jakarta, Indonesia',
+          period: 'Sep 2019 – Dec 2021',
+          role: 'Senior Mobile Developer',
+          stack: ['Flutter', 'Dart', 'Android'],
+          bullets: [
+            'Spearheaded R&amp;D and migration from Native Android to Flutter, achieving a <strong>50% reduction in development time</strong>.',
+            'Rebuilt the <strong>atozGO Super App</strong> and migrated <strong>atozPay Fintech</strong> plus Merchant/Driver apps.'
+          ]
+        },
+        {
+          id: 'bee',
+          company: 'PT. Bee Solution Partner',
+          location: 'Bandung, Indonesia',
+          period: 'May 2019 – Aug 2019',
+          role: 'Web Developer',
+          stack: ['React'],
+          bullets: [
+            'Developed a <strong>dynamic React.js CMS</strong> for company profile content, team profiles, service listings, and banner advertisements.'
+          ]
+        }
+      ];
+
+      /* 6. TOAST & SAFE CLIPBOARD */
+      const toastPill = document.getElementById('toastPill');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastPill || !toastText) return;
+        toastText.textContent = msg;
+        toastPill.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastPill.classList.remove('is-visible'); }, 2500);
+      }
+
+      function copySafe(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied: ' + text);
+        } catch (err) {
+          showToast(text);
+        }
+      }
+
+      /* 7. MODAL HELPERS & GLOBAL SAFE ACTIONS */
+      const emailModal = document.getElementById('emailModal');
+      const detailModal = document.getElementById('detailModal');
+      const detailModalBody = document.getElementById('detailModalBody');
+
+      function openModal(modalEl) {
+        if (!modalEl) return;
+        modalEl.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modalEl) {
+        if (!modalEl) return;
+        modalEl.classList.remove('is-open');
+        const anyOpen = document.querySelector('.modal-wrap.is-open');
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      try {
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            copySafe(btn.getAttribute('data-copy') || '');
+          });
+        });
+
+        document.querySelectorAll('[data-open-email]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.getElementById('menuOverlay')?.classList.remove('is-open');
+            copySafe('chairilraffi@gmail.com');
+            openModal(emailModal);
+          });
+        });
+
+        document.querySelectorAll('[data-toast-link]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            showToast(link.getAttribute('data-toast-link') || '');
+          });
+        });
+
+        document.getElementById('printResumeBtn')?.addEventListener('click', function (e) {
+          e.preventDefault();
+          showToast('Preparing resume view for print / PDF');
+          setTimeout(function () { window.print(); }, 250);
+        });
+      } catch (err) {
+        console.warn('Global actions init:', err);
+      }
+
+      /* 8. SMART AUTO-HIDE TOPBAR, MOBILE MENU & SMOOTH ANCHORS */
+      try {
+        const topNav = document.getElementById('topNav');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuToggleBtn = document.getElementById('menuToggleBtn');
+        const menuCloseBtn = document.getElementById('menuCloseBtn');
+        let lastScrollY = window.scrollY || 0;
+
+        window.addEventListener('scroll', function () {
+          if (!topNav) return;
+          const currentY = window.scrollY || 0;
+          if (currentY > 96 && currentY > lastScrollY + 6) {
+            topNav.classList.add('is-hidden');
+          } else if (currentY < lastScrollY - 4 || currentY <= 48) {
+            topNav.classList.remove('is-hidden');
+          }
+          lastScrollY = currentY;
+        }, { passive: true });
+
+        menuToggleBtn?.addEventListener('click', function (e) {
+          e.preventDefault();
+          menuOverlay?.classList.add('is-open');
+        });
+        menuCloseBtn?.addEventListener('click', function (e) {
+          e.preventDefault();
+          menuOverlay?.classList.remove('is-open');
+        });
+
+        document.querySelectorAll('[data-nav-jump]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = el.getAttribute('data-nav-jump');
+            const targetEl = targetId ? document.getElementById(targetId) : null;
+            menuOverlay?.classList.remove('is-open');
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (targetId === 'hero') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      } catch (err) {
+        console.warn('Topbar & menu init:', err);
+      }
+
+      /* 9. SAFE SCROLL-TRIGGERED REVEALS */
+      try {
+        document.documentElement.classList.add('anim-ready');
+        const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+        if ('IntersectionObserver' in window) {
+          const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          revealEls.forEach(function (el) { revealObserver.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+        setTimeout(function () {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }, 1800);
+      } catch (err) {
+        console.warn('Scroll reveal init:', err);
+      }
+
+      /* 10. HERO PRISM SPOTLIGHT, PORTRAIT SWAPPER & WORD ILLUMINATION */
+      try {
+        const heroEl = document.getElementById('hero');
+        if (heroEl && window.matchMedia('(pointer: fine)').matches) {
+          heroEl.addEventListener('pointermove', function (e) {
+            const r = heroEl.getBoundingClientRect();
+            const px = ((e.clientX - r.left) / r.width) * 100;
+            const py = ((e.clientY - r.top) / r.height) * 100;
+            heroEl.style.setProperty('--hx', px.toFixed(1) + '%');
+            heroEl.style.setProperty('--hy', py.toFixed(1) + '%');
+          });
+        }
+
+        const aboutUpload = document.getElementById('aboutPhotoUpload');
+        const aboutImg = document.getElementById('aboutPortraitImg');
+        const aboutFallback = document.getElementById('aboutPortraitFallback');
+        aboutUpload?.addEventListener('change', function () {
+          const file = aboutUpload.files && aboutUpload.files[0];
+          if (!file || !aboutImg || !aboutFallback) return;
+          aboutImg.src = URL.createObjectURL(file);
+          aboutImg.classList.remove('hidden');
+          aboutFallback.classList.add('hidden');
+          showToast('Portrait updated');
+        });
+
+        const illumEl = document.getElementById('aboutIllumText');
+        if (illumEl) {
+          const rawText = illumEl.getAttribute('data-illum-text') || illumEl.textContent || '';
+          const words = rawText.trim().split(/\s+/);
+          illumEl.innerHTML = words.map(function (w) {
+            return '<span class="illum-word" style="color: rgba(255,255,255,0.22);">' + w + '</span>';
+          }).join(' ');
+          const wordSpans = Array.from(illumEl.querySelectorAll('.illum-word'));
+
+          function updateIllumination() {
+            const rect = illumEl.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const start = vh * 0.88;
+            const end = vh * 0.22;
+            const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.35)));
+            const litCount = Math.round(progress * wordSpans.length);
+            wordSpans.forEach(function (span, idx) {
+              span.style.color = idx < litCount ? '#FFFFFF' : 'rgba(255,255,255,0.22)';
+            });
+          }
+
+          window.addEventListener('scroll', updateIllumination, { passive: true });
+          window.addEventListener('resize', updateIllumination, { passive: true });
+          updateIllumination();
+        }
+      } catch (err) {
+        console.warn('Hero & about illumination init:', err);
+      }
+
+      /* 11. SOLUTION ARCHITECTURE — 1-SCREEN POINTER AURA */
+      try {
+        const archStage = document.getElementById('archStage');
+        if (archStage && window.matchMedia('(pointer: fine)').matches) {
+          archStage.addEventListener('pointermove', function (e) {
+            const r = archStage.getBoundingClientRect();
+            const px = ((e.clientX - r.left) / r.width) * 100;
+            const py = ((e.clientY - r.top) / r.height) * 100;
+            archStage.style.setProperty('--arch-x', px.toFixed(1) + '%');
+            archStage.style.setProperty('--arch-y', py.toFixed(1) + '%');
+          });
+        }
+      } catch (err) {
+        console.warn('Solution Architecture aura init:', err);
+      }
+
+      /* 12. SELECTED WORK (UPLOAD-READY) */
+      try {
+        const workGrid = document.getElementById('selectedWorkGrid');
+        if (workGrid) {
+          workGrid.innerHTML = FLAGSHIP_WORKS.map(function (w) {
+            return '<article class="editorial-card group flex flex-col">' +
+              '<div class="font-mono text-[10px] uppercase tracking-wider text-inkMuted mb-2.5">' + w.eyebrow + '</div>' +
+              '<div class="relative w-full ' + w.aspect + ' rounded-2xl overflow-hidden border border-black/[0.1] shadow-sm bg-neutral-900">' +
+                '<div data-open-work="' + w.id + '" class="zoom-target w-full h-full cursor-pointer">' +
+                  '<img id="workImg-' + w.id + '" alt="' + w.title + '" class="hidden w-full h-full object-cover" />' +
+                  '<div id="workMock-' + w.id + '" class="w-full h-full">' + w.mockup + '</div>' +
+                '</div>' +
+                '<label for="upload-' + w.id + '" class="btn-spring absolute top-2.5 right-2.5 z-20 cursor-pointer opacity-85 lg:opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-full bg-[#111111]/85 text-white backdrop-blur-md border border-white/20 font-mono text-[9px] uppercase tracking-wider shadow-lg transition-opacity duration-250">' +
+                  '<span>Upload Screenshot</span>' +
+                  '<input id="upload-' + w.id + '" data-work-upload="' + w.id + '" type="file" accept="image/*" class="sr-only" />' +
+                '</label>' +
+              '</div>' +
+              '<button type="button" data-open-work="' + w.id + '" class="mt-4 text-left font-display text-lg font-bold tracking-tight text-[#111111] group-hover:underline">' + w.title + '</button>' +
+              '<p class="mt-1.5 text-sm text-neutral-600 leading-relaxed">' + w.desc + '</p>' +
+              '<div class="mt-3 flex flex-wrap gap-1.5">' + renderMiniBadges(w.stack.slice(0, 6), false) + '</div>' +
+            '</article>';
+          }).join('');
+
+          workGrid.querySelectorAll('[data-work-upload]').forEach(function (input) {
+            input.addEventListener('change', function () {
+              const id = input.getAttribute('data-work-upload');
+              const file = input.files && input.files[0];
+              if (!file) return;
+              const img = document.getElementById('workImg-' + id);
+              const mock = document.getElementById('workMock-' + id);
+              if (img && mock) {
+                img.src = URL.createObjectURL(file);
+                img.classList.remove('hidden');
+                mock.classList.add('hidden');
+                showToast('Screenshot loaded for ' + id);
+              }
+            });
+          });
+        }
+      } catch (err) {
+        console.warn('Selected Work init:', err);
+      }
+
+      /* 13. LABS & 10 DUMMY REPOS */
+      try {
+        const labsContainer = document.getElementById('labsListContainer');
+        const labsPillSlider = document.getElementById('lab-filter-pill');
+        const labsFilterBtns = Array.from(document.querySelectorAll('.lab-filter-btn'));
+        let currentLabFilter = 'all';
+
+        function moveLabsSlider(btn) {
+          if (!labsPillSlider || !btn) return;
+          labsPillSlider.style.width = btn.offsetWidth + 'px';
+          labsPillSlider.style.transform = 'translate3d(' + btn.offsetLeft + 'px, 0, 0)';
+          labsFilterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('text-neutral-600', !active);
+          });
+        }
+
+        function renderLabs(filter) {
+          if (!labsContainer) return;
+          const items = filter === 'all' ? LAB_REPOS : LAB_REPOS.filter(function (r) { return r.cat === filter; });
+          labsContainer.innerHTML = items.map(function (r) {
+            return '<button type="button" data-open-lab="' + r.id + '" class="lab-row group w-full text-left py-5 px-2 sm:px-3 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-center hover:bg-white/60 focus:outline-none opacity-100">' +
+              '<div class="lg:col-span-1 font-mono text-xs text-inkMuted">' + r.year + '</div>' +
+              '<div class="lg:col-span-3 flex items-center gap-2.5">' +
+                '<span class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#111111] group-hover:translate-x-1.5 transition-transform duration-300">' + r.name + '</span>' +
+              '</div>' +
+              '<div class="lg:col-span-5 text-xs sm:text-sm text-neutral-600 leading-snug">' + r.summary + '</div>' +
+              '<div class="lg:col-span-1 flex lg:justify-center">' + renderMiniBadges([r.primaryStack], false) + '</div>' +
+              '<div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-3">' +
+                '<span class="px-2.5 py-1 rounded-full bg-white border border-black/[0.1] font-mono text-[10px] font-semibold text-[#111111]">' + r.badge + '</span>' +
+                '<span class="font-mono text-sm text-inkMuted group-hover:text-[#111111] group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">↗</span>' +
+              '</div>' +
+            '</button>';
+          }).join('');
+        }
+
+        function updateLabFilter(filter) {
+          currentLabFilter = filter || 'all';
+          const targetBtn = labsFilterBtns.find(function (b) {
+            return b.getAttribute('data-lab-filter') === currentLabFilter;
+          }) || labsFilterBtns[0];
+          moveLabsSlider(targetBtn);
+          renderLabs(currentLabFilter);
+        }
+
+        labsFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            updateLabFilter(btn.getAttribute('data-lab-filter'));
+          });
+        });
+
+        updateLabFilter('all');
+        requestAnimationFrame(function () { updateLabFilter(currentLabFilter); });
+        window.addEventListener('resize', function () {
+          const active = labsFilterBtns.find(function (b) {
+            return b.getAttribute('data-lab-filter') === currentLabFilter;
+          }) || labsFilterBtns[0];
+          moveLabsSlider(active);
+        });
+      } catch (err) {
+        console.warn('Labs init:', err);
+      }
+
+      /* 14. RESUME ACCORDION (NO DUPLICATE STACK, NO BADGES, UNCLIPPED TOOLTIPS) */
+      try {
+        const accordionEl = document.getElementById('resumeAccordion');
+
+        function renderAccordion(openId) {
+          if (!accordionEl) return;
+          accordionEl.innerHTML = RESUME_ROLES.map(function (r) {
+            const isOpen = r.id === openId;
+            return '<div class="acc-item ' + (isOpen ? 'is-open' : '') + ' py-6" data-role-row="' + r.id + '">' +
+              '<button type="button" class="acc-trigger w-full text-left grid grid-cols-1 lg:grid-cols-12 gap-3 items-center focus:outline-none group">' +
+                '<div class="lg:col-span-2 font-mono text-[11px] uppercase tracking-wider text-white/50">' + r.period + '</div>' +
+                '<div class="lg:col-span-5">' +
+                  '<div class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:translate-x-1 transition-transform">' + r.company + '</div>' +
+                  '<div class="font-mono text-[10px] uppercase tracking-wider text-white/45 mt-0.5">' + r.location + '</div>' +
+                '</div>' +
+                '<div class="lg:col-span-4">' +
+                  '<div class="font-mono text-xs uppercase tracking-wider text-white/85 font-semibold">' + r.role + '</div>' +
+                '</div>' +
+                '<div class="lg:col-span-1 flex lg:justify-end">' +
+                  '<span class="acc-plus inline-flex w-9 h-9 rounded-full border border-white/[0.18] items-center justify-center font-mono text-lg text-white">+</span>' +
+                '</div>' +
+              '</button>' +
+              '<div class="acc-body">' +
+                '<div class="acc-inner">' +
+                  '<div class="pt-6 lg:pl-[16.66%] space-y-5">' +
+                    '<div class="flex flex-wrap gap-2">' + renderMiniBadges(r.stack, true) + '</div>' +
+                    '<ul class="space-y-2.5">' +
+                      r.bullets.map(function (b) {
+                        return '<li class="flex items-start gap-2.5 text-sm sm:text-base text-white/75 leading-relaxed"><span class="font-mono text-cyan-400 font-bold mt-0.5">→</span><span>' + b + '</span></li>';
+                      }).join('') +
+                    '</ul>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          accordionEl.querySelectorAll('.acc-trigger').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              e.preventDefault();
+              const parent = btn.closest('.acc-item');
+              const wasOpen = parent.classList.contains('is-open');
+              accordionEl.querySelectorAll('.acc-item').forEach(function (i) { i.classList.remove('is-open'); });
+              if (!wasOpen) parent.classList.add('is-open');
+            });
+          });
+        }
+
+        renderAccordion('balimmo');
+
+        document.querySelectorAll('[data-jump-role]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            const roleId = btn.getAttribute('data-jump-role');
+            renderAccordion(roleId);
+            document.querySelector('[data-role-row="' + roleId + '"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      } catch (err) {
+        console.warn('Resume init:', err);
+      }
+
+      /* 15. 28-ICON TECH ARSENAL */
+      try {
+        const arsenalGrid = document.getElementById('iconArsenalGrid');
+        const stackPillSlider = document.getElementById('stack-filter-pill');
+        const stackFilterBtns = Array.from(document.querySelectorAll('.stack-filter-btn'));
+        const stackHighlightText = document.getElementById('stackHighlightText');
+        let currentStackFilter = 'all';
+
+        function moveStackSlider(btn) {
+          if (!stackPillSlider || !btn) return;
+          stackPillSlider.style.width = btn.offsetWidth + 'px';
+          stackPillSlider.style.transform = 'translate3d(' + btn.offsetLeft + 'px, 0, 0)';
+          stackFilterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('text-neutral-600', !active);
+          });
+        }
+
+        function renderIconArsenal(filter) {
+          if (!arsenalGrid) return;
+          const items = filter === 'all' ? STACK_CATALOG : STACK_CATALOG.filter(function (i) { return i.cats.indexOf(filter) !== -1; });
+          arsenalGrid.innerHTML = items.map(function (item) {
+            const dot = item.activeDot
+              ? '<span class="absolute top-2 right-2 w-2 h-2 rounded-full rainbow-line" aria-hidden="true"></span>'
+              : '';
+            return '<button type="button" data-stack-name="' + item.name + '" aria-label="' + item.name + ' — ' + item.tier + '" class="icon-tile aspect-square rounded-2xl bg-white/85 border border-black/[0.09] flex items-center justify-center focus:outline-none">' +
+              dot +
+              renderGlyph(item, 'text-3xl', false) +
+              '<span class="icon-tooltip px-3 py-1 rounded-full bg-[#111111] text-white font-mono text-[10px] font-semibold uppercase tracking-wider shadow-xl">' + item.name + ' · ' + item.tier + '</span>' +
+            '</button>';
+          }).join('');
+
+          arsenalGrid.querySelectorAll('.icon-tile').forEach(function (tile) {
+            tile.addEventListener('click', function (e) {
+              e.preventDefault();
+              const item = findStack(tile.getAttribute('data-stack-name'));
+              arsenalGrid.querySelectorAll('.icon-tile').forEach(function (t) { t.classList.remove('is-selected'); });
+              tile.classList.add('is-selected');
+              if (item && stackHighlightText) {
+                stackHighlightText.innerHTML = '<span class="text-[#111111] font-bold">' + item.name.toUpperCase() + ' (' + item.tier + ')</span> — Used in: <span class="text-neutral-700">' + item.projects + '</span>';
+              }
+            });
+          });
+        }
+
+        function updateStackFilter(filter) {
+          currentStackFilter = filter || 'all';
+          const targetBtn = stackFilterBtns.find(function (b) {
+            return b.getAttribute('data-stack-filter') === currentStackFilter;
+          }) || stackFilterBtns[0];
+          moveStackSlider(targetBtn);
+          renderIconArsenal(currentStackFilter);
+        }
+
+        stackFilterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            updateStackFilter(btn.getAttribute('data-stack-filter'));
+          });
+        });
+
+        updateStackFilter('all');
+        requestAnimationFrame(function () { updateStackFilter(currentStackFilter); });
+        window.addEventListener('resize', function () {
+          const active = stackFilterBtns.find(function (b) {
+            return b.getAttribute('data-stack-filter') === currentStackFilter;
+          }) || stackFilterBtns[0];
+          moveStackSlider(active);
+        });
+      } catch (err) {
+        console.warn('Tech Arsenal init:', err);
+      }
+
+      /* 16. 1-LINE MONOCHROME COMPANY LOGO MARQUEE */
+      try {
+        const companyMarqueeTrack = document.getElementById('companyMarqueeTrack');
+        const COMPANY_LOGOS = [
+          { name: 'BALIMMO', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><path d="M4 22L14 5L24 22H18.5L14 14L9.5 22H4Z" fill="#0D9488"/><rect x="11.5" y="18" width="5" height="4" fill="#111111"/></svg>' },
+          { name: 'ALPHA CIPTA', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><polygon points="14,3 25,23 19.5,23 14,12.5 8.5,23 3,23" fill="#2563EB"/><circle cx="14" cy="20" r="2.5" fill="#111111"/></svg>' },
+          { name: 'IDS', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><rect x="3" y="4" width="6" height="20" rx="2" fill="#7C3AED"/><rect x="11" y="4" width="6" height="12" rx="2" fill="#111111"/><rect x="19" y="10" width="6" height="14" rx="2" fill="#7C3AED"/></svg>' },
+          { name: 'SPHERE GLOBAL', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#0284C7" stroke-width="2.6"/><ellipse cx="14" cy="14" rx="4.5" ry="10" stroke="#111111" stroke-width="1.8"/><line x1="4" y1="14" x2="24" y2="14" stroke="#0284C7" stroke-width="1.8"/></svg>' },
+          { name: 'BNI AGEN 46', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="5" fill="#EA580C"/><path d="M8 18L13 9H16.5L11.5 18H8Z" fill="white"/><circle cx="18.5" cy="16" r="2.8" fill="white"/></svg>' },
+          { name: 'WEYLAND', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><path d="M3 6L8.5 22L14 11L19.5 22L25 6H20.5L17.5 15L14 8L10.5 15L7.5 6H3Z" fill="#D97706"/></svg>' },
+          { name: 'BEE SOLUTION', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><polygon points="14,3 23.5,8.5 23.5,19.5 14,25 4.5,19.5 4.5,8.5" stroke="#CA8A04" stroke-width="2.6" fill="none"/><circle cx="14" cy="14" r="3.5" fill="#111111"/></svg>' },
+          { name: 'HALEON', svg: '<svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none"><path d="M14 4L24 14L14 24L4 14L14 4Z" stroke="#16A34A" stroke-width="2.6" fill="none"/><circle cx="14" cy="14" r="3" fill="#16A34A"/></svg>' }
+        ];
+
+        if (companyMarqueeTrack) {
+          const doubledCompanies = COMPANY_LOGOS.concat(COMPANY_LOGOS);
+          companyMarqueeTrack.innerHTML = doubledCompanies.map(function (c) {
+            return '<div class="company-logo-item inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap" title="' + c.name + '">' +
+              c.svg +
+              '<span class="font-display text-sm sm:text-base font-bold tracking-tight text-[#111111] leading-none">' + c.name + '</span>' +
+            '</div>';
+          }).join('');
+        }
+      } catch (err) {
+        console.warn('Company Marquee init:', err);
+      }
+
+      /* 17. CASE STUDY & LAB REPO INSPECT MODAL */
+      try {
+        document.addEventListener('click', function (e) {
+          const workTrigger = e.target.closest('[data-open-work]');
+          if (workTrigger && !e.target.closest('label')) {
+            e.preventDefault();
+            const w = FLAGSHIP_WORKS.find(function (item) { return item.id === workTrigger.getAttribute('data-open-work'); });
+            if (!w || !detailModalBody) return;
+            detailModalBody.innerHTML =
+              '<div class="flex items-center justify-between pb-4 border-b border-black/[0.08]">' +
+                '<span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted">' + w.eyebrow + '</span>' +
+                '<button type="button" data-close-modal="detailModal" class="btn-spring w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-sm">✕</button>' +
+              '</div>' +
+              '<h3 class="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]">' + w.title + '</h3>' +
+              '<p class="mt-2.5 text-sm sm:text-base text-neutral-600 leading-relaxed">' + w.desc + '</p>' +
+              '<div class="mt-5 flex flex-wrap gap-2">' + renderMiniBadges(w.stack, false) + '</div>' +
+              '<ul class="mt-6 pt-5 border-t border-black/[0.08] space-y-2.5">' +
+                w.details.map(function (d) { return '<li class="flex items-start gap-2.5 text-sm text-neutral-700 leading-relaxed"><span class="font-mono font-bold">→</span><span>' + d + '</span></li>'; }).join('') +
+              '</ul>';
+            openModal(detailModal);
+            return;
+          }
+
+          const labTrigger = e.target.closest('[data-open-lab]');
+          if (labTrigger) {
+            e.preventDefault();
+            const r = LAB_REPOS.find(function (item) { return item.id === labTrigger.getAttribute('data-open-lab'); });
+            if (!r || !detailModalBody) return;
+            detailModalBody.innerHTML =
+              '<div class="flex items-center justify-between pb-4 border-b border-black/[0.08]">' +
+                '<span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted">' + r.cat + ' · ' + r.year + ' · ' + r.badge + '</span>' +
+                '<button type="button" data-close-modal="detailModal" class="btn-spring w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-sm">✕</button>' +
+              '</div>' +
+              '<h3 class="mt-5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]">' + r.name + '</h3>' +
+              '<p class="mt-2.5 text-sm sm:text-base text-neutral-600 leading-relaxed">' + r.summary + '</p>' +
+              '<div class="mt-5 grid grid-cols-3 gap-2.5 font-mono text-[11px]">' +
+                '<div class="p-3 rounded-xl bg-[#EDEDED] text-center"><div class="text-inkMuted text-[9px]">RUNTIME</div><div class="font-semibold mt-0.5">' + r.stats.lang + '</div></div>' +
+                '<div class="p-3 rounded-xl bg-[#EDEDED] text-center"><div class="text-inkMuted text-[9px]">LICENSE</div><div class="font-semibold mt-0.5">' + r.stats.license + '</div></div>' +
+                '<div class="p-3 rounded-xl bg-[#EDEDED] text-center"><div class="text-inkMuted text-[9px]">HIGHLIGHT</div><div class="font-semibold mt-0.5">' + r.stats.perf + '</div></div>' +
+              '</div>' +
+              '<div class="mt-5 flex flex-wrap gap-2">' + renderMiniBadges(r.stack, false) + '</div>' +
+              '<div class="mt-6 pt-5 border-t border-black/[0.08] flex flex-wrap gap-3">' +
+                '<button type="button" data-toast-link="Opening GitHub repo: github.com/chairilrafi/' + r.id + '" class="btn-spring px-5 py-2.5 rounded-full bg-[#111111] text-white font-mono text-xs uppercase font-semibold">View Repository ↗</button>' +
+                '<button type="button" data-toast-link="Launching live preview for ' + r.name + '" class="btn-spring px-5 py-2.5 rounded-full bg-[#EDEDED] text-[#111111] font-mono text-xs uppercase font-semibold">Live Demo ↗</button>' +
+              '</div>';
+            openModal(detailModal);
+            return;
+          }
+
+          const toastBtn = e.target.closest('[data-toast-link]');
+          if (toastBtn && detailModal.contains(toastBtn)) {
+            e.preventDefault();
+            showToast(toastBtn.getAttribute('data-toast-link'));
+            return;
+          }
+
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            e.preventDefault();
+            closeModal(document.getElementById(closeBtn.getAttribute('data-close-modal')));
+            return;
+          }
+          if (e.target === emailModal) closeModal(emailModal);
+          if (e.target === detailModal) closeModal(detailModal);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            document.getElementById('menuOverlay')?.classList.remove('is-open');
+            closeModal(emailModal);
+            closeModal(detailModal);
+          }
+        });
+      } catch (err) {
+        console.warn('Modal handlers:', err);
+      }
+
+      /* 18. FOOTER // ANTIGRAVITY × PRISMA.IO */
+      try {
+        const footerEl = document.getElementById('antigravityFooter');
+        const stageEl = document.getElementById('watermarkStage');
+        const orbLayer = document.getElementById('antigravityLayer');
+        const letters = Array.from(document.querySelectorAll('.watermark-letter'));
+        const modeZeroGBtn = document.getElementById('modeZeroGBtn');
+        const modeDropBtn = document.getElementById('modeDropBtn');
+        const modeResetBtn = document.getElementById('modeResetBtn');
+
+        const ORB_STACKS = ['Rust', 'AWS', 'Azure', 'Spring Boot', 'Flutter', 'Golang', 'Next.js', 'NestJS', 'Docker', 'PostgreSQL', 'React', 'Python'];
+        let zeroGravity = true;
+        const orbs = [];
+        const pointer = { x: -999, y: -999, active: false };
+
+        function setModeUI(isZeroG) {
+          zeroGravity = isZeroG;
+          if (modeZeroGBtn) {
+            modeZeroGBtn.className = isZeroG
+              ? 'px-3 py-1.5 rounded-full bg-white text-[#111111] font-semibold transition-colors'
+              : 'px-3 py-1.5 rounded-full text-white/60 hover:text-white transition-colors';
+          }
+          if (modeDropBtn) {
+            modeDropBtn.className = !isZeroG
+              ? 'px-3 py-1.5 rounded-full bg-white text-[#111111] font-semibold transition-colors'
+              : 'px-3 py-1.5 rounded-full text-white/60 hover:text-white transition-colors';
+          }
+        }
+
+        function spawnSparks(x, y) {
+          const colors = ['#22D3EE', '#C084FC', '#34D399', '#FB7185', '#FB923C'];
+          for (let i = 0; i < 10; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'spark-dot';
+            dot.style.left = x + 'px';
+            dot.style.top = y + 'px';
+            dot.style.background = colors[i % colors.length];
+            document.body.appendChild(dot);
+            const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+            const dist = 35 + Math.random() * 55;
+            if (dot.animate) {
+              dot.animate([
+                { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                { transform: 'translate(' + (Math.cos(angle) * dist) + 'px, ' + (Math.sin(angle) * dist) + 'px) scale(0)', opacity: 0 }
+              ], { duration: 600, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }).onfinish = function () { dot.remove(); };
+            } else {
+              setTimeout(function () { dot.remove(); }, 300);
+            }
+          }
+        }
+
+        if (footerEl && stageEl) {
+          footerEl.addEventListener('pointermove', function (e) {
+            const fRect = footerEl.getBoundingClientRect();
+            footerEl.style.setProperty('--mx', (e.clientX - fRect.left) + 'px');
+            footerEl.style.setProperty('--my', (e.clientY - fRect.top) + 'px');
+
+            const sRect = stageEl.getBoundingClientRect();
+            pointer.x = e.clientX - sRect.left;
+            pointer.y = e.clientY - sRect.top;
+            pointer.active = true;
+
+            letters.forEach(function (letter) {
+              const lRect = letter.getBoundingClientRect();
+              const dist = Math.hypot(e.clientX - (lRect.left + lRect.width / 2), e.clientY - (lRect.top + lRect.height / 2));
+              if (dist < 220) {
+                const s = 1 - dist / 220;
+                letter.classList.add('is-lit');
+                letter.style.transform = 'translateY(' + (-s * 26).toFixed(1) + 'px) scaleY(' + (1 + s * 0.08).toFixed(3) + ') rotate(' + (((e.clientX - (lRect.left + lRect.width / 2)) / 220) * 8).toFixed(1) + 'deg)';
+              } else {
+                letter.classList.remove('is-lit');
+                letter.style.transform = 'translateY(0) scaleY(1) rotate(0deg)';
+              }
+            });
+          });
+
+          footerEl.addEventListener('pointerleave', function () {
+            pointer.active = false;
+            letters.forEach(function (letter) {
+              letter.classList.remove('is-lit');
+              letter.style.transform = 'translateY(0) scaleY(1) rotate(0deg)';
+            });
+          });
+        }
+
+        letters.forEach(function (letter) {
+          letter.addEventListener('click', function (e) {
+            e.preventDefault();
+            letter.classList.add('is-lit');
+            letter.style.transform = 'translateY(-44px) scale(1.12) rotate(-4deg)';
+            spawnSparks(e.clientX, e.clientY);
+            setTimeout(function () { letter.style.transform = 'translateY(0) scale(1) rotate(0deg)'; }, 420);
+          });
+        });
+
+        function initOrbs() {
+          if (!orbLayer || !stageEl) return;
+          orbLayer.innerHTML = '';
+          orbs.length = 0;
+          const w = Math.max(stageEl.clientWidth || 0, 320);
+          const h = Math.max(stageEl.clientHeight || 0, 360);
+
+          ORB_STACKS.forEach(function (label, i) {
+            const item = findStack(label);
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.setAttribute('aria-label', label);
+            el.className = 'antigravity-orb pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/[0.07] hover:bg-white/[0.16] border border-white/[0.18] backdrop-blur-md flex items-center justify-center shadow-lg';
+            el.innerHTML =
+              renderGlyph(item, 'text-2xl', true) +
+              '<span class="icon-tooltip px-2.5 py-1 rounded-full bg-white text-[#111111] font-mono text-[9px] font-semibold uppercase tracking-wider shadow-xl">' + label + '</span>';
+            orbLayer.appendChild(el);
+
+            const orbObj = {
+              el: el,
+              x: (w * 0.06) + ((i / ORB_STACKS.length) * (w * 0.84)),
+              y: 45 + (i % 3) * (h * 0.25),
+              vx: (Math.random() - 0.5) * 1.1,
+              vy: (Math.random() - 0.5) * 0.9,
+              rot: (Math.random() - 0.5) * 14,
+              vrot: (Math.random() - 0.5) * 0.3,
+              size: 54
+            };
+
+            el.addEventListener('click', function (e) {
+              e.preventDefault();
+              orbObj.vy = -8.5;
+              orbObj.vx = (Math.random() - 0.5) * 8;
+              orbObj.vrot = (Math.random() - 0.5) * 6;
+              spawnSparks(e.clientX, e.clientY);
+            });
+
+            orbs.push(orbObj);
+          });
+        }
+
+        modeZeroGBtn?.addEventListener('click', function (e) {
+          e.preventDefault();
+          setModeUI(true);
+          orbs.forEach(function (o) { o.vy = -3.5 - Math.random() * 3; o.vx = (Math.random() - 0.5) * 2.5; });
+        });
+        modeDropBtn?.addEventListener('click', function (e) {
+          e.preventDefault();
+          setModeUI(false);
+          orbs.forEach(function (o) { o.vx += (Math.random() - 0.5) * 3; });
+        });
+        modeResetBtn?.addEventListener('click', function (e) {
+          e.preventDefault();
+          setModeUI(true);
+          initOrbs();
+        });
+
+        function stepPhysics() {
+          if (stageEl) {
+            const w = stageEl.clientWidth;
+            const h = stageEl.clientHeight;
+            if (w > 40 && h > 40) {
+              const now = performance.now();
+              orbs.forEach(function (o) {
+                if (zeroGravity) {
+                  o.vx *= 0.992;
+                  o.vy *= 0.992;
+                  o.vy += Math.sin(now * 0.0012 + o.x * 0.01) * 0.018;
+                } else {
+                  o.vy += 0.38;
+                  o.vx *= 0.99;
+                }
+
+                if (pointer.active) {
+                  const dx = (o.x + o.size / 2) - pointer.x;
+                  const dy = (o.y + o.size / 2) - pointer.y;
+                  const dist = Math.hypot(dx, dy);
+                  if (dist < 120 && dist > 1) {
+                    const force = (1 - dist / 120) * 1.65;
+                    o.vx += (dx / dist) * force;
+                    o.vy += (dy / dist) * force;
+                  }
+                }
+
+                o.x += o.vx;
+                o.y += o.vy;
+                o.rot += o.vrot;
+                o.vrot *= 0.98;
+
+                if (o.x < 12) { o.x = 12; o.vx = Math.abs(o.vx) * 0.75; }
+                if (o.x + o.size > w - 12) { o.x = w - o.size - 12; o.vx = -Math.abs(o.vx) * 0.75; }
+                if (o.y < 12) { o.y = 12; o.vy = Math.abs(o.vy) * 0.75; }
+                if (o.y + o.size > h - 12) {
+                  o.y = h - o.size - 12;
+                  o.vy = -Math.abs(o.vy) * (zeroGravity ? 0.75 : 0.58);
+                  if (!zeroGravity) o.vx *= 0.92;
+                }
+
+                o.el.style.transform = 'translate3d(' + o.x.toFixed(1) + 'px, ' + o.y.toFixed(1) + 'px, 0) rotate(' + o.rot.toFixed(1) + 'deg)';
+              });
+            }
+          }
+          requestAnimationFrame(stepPhysics);
+        }
+
+        initOrbs();
+        requestAnimationFrame(stepPhysics);
+      } catch (err) {
+        console.warn('Footer physics init:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

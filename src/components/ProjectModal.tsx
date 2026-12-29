@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { createPortal } from "react-dom"
 import type { Project } from "../data/projects"
 import { platformLabel } from "../data/projects"
+import { MiniStackBadges } from "./StackIcon"
 
 interface ProjectModalProps {
   project: Project
@@ -21,130 +22,102 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     }
   }, [onClose])
 
-  const hasExternal =
-    project.liveLink || project.storeLink || project.githubLink
+  const hasExternal = Boolean(project.liveLink || project.storeLink || project.githubLink)
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8"
+      className="modal-wrap is-open fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
     >
-      <button
-        aria-label="Close project details"
-        className="absolute inset-0 cursor-default bg-black/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <div className="relative z-10 max-h-full w-full max-w-4xl overflow-y-auto border border-border-subtle bg-background shadow-2xl">
-        <button
-          aria-label="Close"
-          onClick={onClose}
-          className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center border border-border-subtle bg-background font-metadata-caps text-metadata-caps text-on-surface-variant transition-colors duration-200 hover:text-primary"
-        >
-          ESC
-        </button>
+      <div className="modal-box w-full max-w-2xl overflow-hidden rounded-2xl border border-black/[0.1] bg-white text-[#111111] shadow-2xl">
+        <div className="rainbow-line h-[3px] w-full" />
+        <div className="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4 border-b border-black/[0.08] pb-4">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-inkMuted">
+              {project.year} · {project.category} · {platformLabel(project.platform)}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project details"
+              className="btn-spring flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-neutral-100 text-sm hover:bg-neutral-200"
+            >
+              ✕
+            </button>
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="border-b border-border-subtle bg-surface-container lg:border-b-0 lg:border-r">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-black/[0.08] bg-neutral-100">
             <img
-              alt={project.alt}
-              className="h-full max-h-[50vh] w-full object-cover opacity-90 lg:max-h-none"
               src={project.image}
+              alt={project.alt}
+              className="max-h-[340px] w-full object-cover"
             />
           </div>
-          <div className="p-6 md:p-10">
-            <div className="mb-2 flex flex-wrap items-center gap-3">
-              <span className="font-metadata-caps text-metadata-caps text-primary">
-                {project.category}
-              </span>
-              <span className="h-px w-6 bg-border-subtle" />
-              <span className="font-metadata-sm text-metadata-sm text-tertiary-container">
-                {platformLabel(project.platform)}
-              </span>
+
+          <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.03em] sm:text-3xl">
+            {project.title}
+          </h3>
+
+          <div className="mt-4 grid grid-cols-1 gap-2.5 font-mono text-[11px] sm:grid-cols-2">
+            <div className="rounded-xl bg-[#EDEDED] px-4 py-3">
+              <div className="text-[9px] uppercase tracking-wider text-inkMuted">ROLE</div>
+              <div className="mt-0.5 font-semibold text-[#111111]">{project.role}</div>
             </div>
-            <h2 className="mb-6 font-headline-lg text-headline-lg">
-              {project.title}
-            </h2>
-
-            <dl className="mb-6 grid grid-cols-2 gap-6 border-y border-border-subtle py-6">
-              <div>
-                <dt className="mb-1 font-metadata-sm text-metadata-sm text-tertiary-container">
-                  ROLE
-                </dt>
-                <dd className="font-body-md text-on-background">{project.role}</dd>
-              </div>
-              <div>
-                <dt className="mb-1 font-metadata-sm text-metadata-sm text-tertiary-container">
-                  YEAR
-                </dt>
-                <dd className="font-body-md text-on-background">{project.year}</dd>
-              </div>
-              {project.company && (
-                <div className="col-span-2">
-                  <dt className="mb-1 font-metadata-sm text-metadata-sm text-tertiary-container">
-                    COMPANY
-                  </dt>
-                  <dd className="font-body-md text-on-background">
-                    {project.company}
-                  </dd>
-                </div>
-              )}
-            </dl>
-
-            <p className="mb-6 font-body-md text-body-md text-on-surface-variant">
-              {project.longDescription ?? project.description}
-            </p>
-
-            <div className="mb-8 flex flex-wrap gap-2">
-              {project.tech.map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-border-subtle px-2 py-1 font-metadata-sm text-metadata-sm"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {hasExternal && (
-              <div className="flex flex-wrap gap-4">
-                {project.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="btn-hover inline-flex items-center gap-2 border border-secondary px-6 py-3 font-metadata-caps text-metadata-caps text-on-background transition-colors duration-200"
-                  >
-                    Visit Website
-                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                  </a>
-                )}
-                {project.storeLink && (
-                  <a
-                    href={project.storeLink}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="btn-hover inline-flex items-center gap-2 border border-secondary px-6 py-3 font-metadata-caps text-metadata-caps text-on-background transition-colors duration-200"
-                  >
-                    View on Play Store
-                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                  </a>
-                )}
-                {project.githubLink && (
-                  <a
-                    href={project.githubLink}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="btn-hover inline-flex items-center gap-2 border border-secondary px-6 py-3 font-metadata-caps text-metadata-caps text-on-background transition-colors duration-200"
-                  >
-                    Source Code
-                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                  </a>
-                )}
+            {project.company && (
+              <div className="rounded-xl bg-[#EDEDED] px-4 py-3">
+                <div className="text-[9px] uppercase tracking-wider text-inkMuted">COMPANY</div>
+                <div className="mt-0.5 font-semibold text-[#111111]">{project.company}</div>
               </div>
             )}
           </div>
+
+          <p className="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-base">
+            {project.longDescription ?? project.description}
+          </p>
+
+          <div className="mt-5">
+            <MiniStackBadges names={project.tech} />
+          </div>
+
+          {hasExternal && (
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-black/[0.08] pt-5">
+              {project.liveLink && (
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-spring rounded-full bg-[#111111] px-5 py-2.5 font-mono text-xs font-semibold uppercase text-white"
+                >
+                  Visit Website ↗
+                </a>
+              )}
+              {project.storeLink && (
+                <a
+                  href={project.storeLink}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-spring rounded-full bg-[#111111] px-5 py-2.5 font-mono text-xs font-semibold uppercase text-white"
+                >
+                  Play Store ↗
+                </a>
+              )}
+              {project.githubLink && (
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="btn-spring rounded-full bg-[#EDEDED] px-5 py-2.5 font-mono text-xs font-semibold uppercase text-[#111111]"
+                >
+                  Source Code ↗
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>,

@@ -1,36 +1,78 @@
+import { useCallback, useEffect, useRef, useState } from "react"
 import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
 import Biography from "./components/Biography"
-import Snapshot from "./components/Snapshot"
-import Experience from "./components/Experience"
-import EngineeringProfile from "./components/EngineeringProfile"
-import Education from "./components/Education"
+import Architecture from "./components/Architecture"
 import SelectedWork from "./components/SelectedWork"
-import Certifications from "./components/Certifications"
+import Labs from "./components/Labs"
+import Experience from "./components/Experience"
+import TechArsenal from "./components/TechArsenal"
 import Footer from "./components/Footer"
+import { EmailModal } from "./components/EmailModal"
+import { Toast } from "./components/Toast"
+import { CONTACT } from "./data/stack"
 import { useDocumentMeta } from "./lib/useDocumentMeta"
+import { useScrollReveal } from "./lib/useScrollReveal"
 
 function App() {
   useDocumentMeta({
-    title: "Chairil Rafi Purnama | Senior Full Stack Developer",
-    description: "Building software that holds up in production.",
+    title: "Chairil Rafi Purnama — Senior Full Stack Engineer & Solution Architect",
+    description:
+      "End-to-end engineering across web, mobile, and distributed backends. Turning complex workflows into fast, reliable production systems.",
     canonical: "https://chairil.net/",
   })
+  useScrollReveal()
+
+  const [emailOpen, setEmailOpen] = useState(false)
+  const [toastMsg, setToastMsg] = useState<string | null>(null)
+  const toastTimer = useRef<number | null>(null)
+
+  const notify = useCallback((msg: string) => {
+    setToastMsg(msg)
+    if (toastTimer.current) window.clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToastMsg(null), 2500)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current)
+    }
+  }, [])
+
+  const copyText = useCallback(
+    (text: string) => {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => notify(`Copied: ${text}`))
+          .catch(() => notify(text))
+      } else {
+        notify(text)
+      }
+    },
+    [notify],
+  )
+
+  const handleOpenEmail = useCallback(() => {
+    copyText(CONTACT.email)
+    setEmailOpen(true)
+  }, [copyText])
+
   return (
-    <div className="relative min-h-screen bg-background-base font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
-      <div className="grid-bg pointer-events-none fixed inset-0 z-0 opacity-20" />
-      <Navbar />
-      <main className="relative z-10 mx-auto w-full max-w-[1920px] px-margin-desktop pt-[80px]">
+    <div className="min-h-screen bg-[#EDEDED] font-sans text-[#111111] selection:bg-[#111111] selection:text-white">
+      <Navbar onOpenEmail={handleOpenEmail} />
+      <main>
         <Hero />
         <Biography />
-        <Snapshot />
-        <Experience />
-        <EngineeringProfile />
-        <Education />
+        <Architecture />
         <SelectedWork />
-        <Certifications />
+        <Labs />
+        <Experience onNotify={notify} />
+        <TechArsenal />
       </main>
-      <Footer />
+      <Footer onCopy={copyText} />
+      <EmailModal open={emailOpen} onClose={() => setEmailOpen(false)} onCopy={copyText} />
+      <Toast message={toastMsg} />
     </div>
   )
 }

@@ -1,106 +1,78 @@
-"use client"
-import { motion, useReducedMotion } from "motion/react"
-import chairilImg from "../assets/chairil.jpg"
+import { useEffect, useRef } from "react"
 
 function Hero() {
-  const reduceMotion = useReducedMotion()
+  const heroRef = useRef<HTMLElement>(null)
 
-  const containerVariants = {
-    hidden: undefined as any,
-    visible: {
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  }
+  useEffect(() => {
+    const heroEl = heroRef.current
+    if (!heroEl || !window.matchMedia("(pointer: fine)").matches) return
+    const onMove = (e: PointerEvent) => {
+      const r = heroEl.getBoundingClientRect()
+      const px = ((e.clientX - r.left) / r.width) * 100
+      const py = ((e.clientY - r.top) / r.height) * 100
+      heroEl.style.setProperty("--hx", `${px.toFixed(1)}%`)
+      heroEl.style.setProperty("--hy", `${py.toFixed(1)}%`)
+    }
+    heroEl.addEventListener("pointermove", onMove)
+    return () => heroEl.removeEventListener("pointermove", onMove)
+  }, [])
 
-  const fadeUp = {
-    hidden: reduceMotion ? (undefined as any) : { opacity: 0, y: 24 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
-  }
-
-  const tileReveal = {
-    hidden: reduceMotion ? (undefined as any) : { opacity: 0, x: -32 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.9,
-        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      },
-    },
+  const scrollToAbout = () => {
+    document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 
   return (
     <section
       id="hero"
-      className="flex min-h-[550px] flex-col justify-center border-b border-border-subtle py-12"
+      ref={heroRef}
+      className="grid-lines-light relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#EDEDED] pt-24 pb-8 sm:pt-28 sm:pb-10"
     >
-      <motion.div
-        className="grid grid-cols-12 items-center gap-gutter"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div
-          className="order-2 col-span-12 mx-auto mt-10 w-full max-w-[320px] lg:order-2 lg:col-span-4 lg:mt-0 lg:max-w-none"
-          variants={tileReveal}
-        >
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-border-subtle bg-surface-container">
-            <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="hero-prism-spotlight pointer-events-none absolute inset-0 z-0" />
 
-            {/* Photo */}
-            <motion.div
-              className="relative h-full w-full"
-              animate={reduceMotion ? undefined : { scale: [1, 1.03] }}
-              transition={{ duration: 8, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
-            >
-              <img
-                src={chairilImg}
-                alt="Portrait of Chairil Rafi Purnama"
-                className="h-full w-full object-cover object-center grayscale transition-all duration-500 hover:grayscale-0"
-                loading="eager"
-              />
-            </motion.div>
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-5 sm:px-8">
+        <div className="flex items-center justify-between pt-2 text-inkMuted/60">
+          <span className="crosshair">+</span>
+          <span className="crosshair">+</span>
+        </div>
 
-            {/* Bottom fade */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background-base to-transparent" />
-            <div className="absolute bottom-3 right-4 font-metadata-sm text-metadata-sm text-on-surface-variant/60">
-              CR · ID
+        <div className="my-auto py-12 sm:py-16">
+          <h1
+            className="hero-enter font-display font-bold uppercase leading-[0.88] tracking-[-0.055em] text-[#111111]"
+            style={{ fontSize: "clamp(3rem, 9.6vw, 8.75rem)" }}
+          >
+            <span className="block">
+              <span className="hero-kinetic-word">SYSTEMS</span>{" "}
+              <span className="hero-kinetic-word">BUILT</span>
+            </span>
+            <span className="mt-1 block sm:mt-2 lg:pl-[12.5%]">
+              <span className="hero-kinetic-word">FOR</span>{" "}
+              <span className="hero-kinetic-word">REAL</span>{" "}
+              <span className="hero-kinetic-word">TRAFFIC.</span>
+            </span>
+          </h1>
+
+          <div className="hero-enter hero-enter-d1 mt-10 grid grid-cols-1 gap-6 sm:mt-14 lg:grid-cols-4">
+            <div className="lg:col-span-2 lg:col-start-3">
+              <p className="max-w-xl text-base leading-relaxed text-neutral-600 sm:text-xl">
+                End-to-end engineering across web, mobile, and distributed backends. Turning complex workflows into{" "}
+                <span className="font-semibold text-[#111111]">fast, reliable production products.</span>
+              </p>
             </div>
           </div>
-        </motion.div>
-
-        <div className="order-1 col-span-12 lg:order-1 lg:col-span-8">
-          <motion.p
-            className="mb-6 font-metadata-caps text-metadata-caps text-sm tracking-[0.3em] text-primary md:text-lg"
-            variants={fadeUp}
-          >
-            SENIOR FULL STACK DEVELOPER
-          </motion.p>
-          <motion.h1
-            className="mb-6 font-display-xl text-[clamp(40px,11vw,120px)] leading-[0.92] tracking-tighter text-on-background"
-            variants={fadeUp}
-          >
-            BUILDING SOFTWARE THAT HOLDS UP IN PRODUCTION.
-          </motion.h1>
-          <motion.div className="mt-8 max-w-2xl md:mt-12" variants={fadeUp}>
-            <p className="font-body-md text-body-md text-tertiary-container">
-              Delivering comprehensive end-to-end solutions leveraging modern
-              frontend (Flutter, React, Next.js) and robust backend stacks
-              (Golang, Laravel, Python) with PostgreSQL. 6+ years shipping
-              products across HR, POS, CRM, GIS, Fintech, and Logistics.
-            </p>
-          </motion.div>
         </div>
-      </motion.div>
+
+        <div className="hero-enter hero-enter-d2 flex flex-col justify-between gap-3 border-t border-black/[0.1] pt-6 font-mono text-[10px] uppercase tracking-wider text-inkMuted sm:flex-row sm:items-center sm:text-[11px]">
+          <span>CHAIRIL RAFI PURNAMA — SENIOR FULL STACK ENGINEER</span>
+          <button
+            type="button"
+            onClick={scrollToAbout}
+            className="inline-flex cursor-pointer items-center gap-2 self-start text-[#111111] transition-opacity hover:opacity-70 sm:self-auto"
+          >
+            <span>SCROLL TO EXPLORE</span>
+            <span className="scroll-cue-arrow">↓</span>
+          </button>
+        </div>
+      </div>
     </section>
   )
 }

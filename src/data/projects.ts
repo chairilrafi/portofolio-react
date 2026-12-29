@@ -170,7 +170,7 @@ export const projects: Project[] = [
     image: previewAct,
     alt: "Alpha Cipta Technology company profile website",
     liveLink: "https://www.alphaciptatech.com",
-    featured: true,
+    featured: false,
   },
   {
     id: "atozgo",
@@ -223,6 +223,7 @@ export const projects: Project[] = [
     tech: ["Flutter", "Vue.js", "Golang", "PostgreSQL"],
     image: previewParmaMobile,
     alt: "PARMA CRM mobile application for sales promotions",
+    featured: true,
   },
   {
     id: "gis-kampar",
